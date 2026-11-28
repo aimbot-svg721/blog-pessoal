@@ -1,0 +1,19 @@
+tags:
+  imo:
+    pt: IMO
+    en: IMO
+    description: Problemas, soluções e experiências relacionados à International Mathematical Olympiad.
+    aliases: [imo, international mathematical olympiad, olimpíada internacional de matemática]
+    kind: event
+  cone_sul:
+    pt: Cone-Sul
+    en: Cone-Sul
+    description: Problemas e experiências da Olimpíada Cone-Sul.
+    aliases: [cono sur, cone sul, conesul]
+    kind: event
+  riemann_hypothesis:
+    pt: Hipótese de Riemann
+    en: Riemann Hypothesis
+    description: A hipótese de Riemann, sua história, enunciado e tentativas de demonstração.
+    aliases: [riemann, riemann hypothesis, hipótese de riemann]
+    kind: topic
