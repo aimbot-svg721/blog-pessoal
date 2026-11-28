@@ -135,6 +135,3 @@ other = "results found"
 other = "Previous post"
 [post_navigation]
 other = "Post navigation"
-[reading_time]
-one = "{{ .Count }} min read"
-other = "{{ .Count }} min read"
