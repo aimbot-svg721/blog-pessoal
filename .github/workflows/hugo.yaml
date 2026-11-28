@@ -172,6 +172,33 @@ jobs:
           PY
       - name: Verify editorial content integrity
         run: python scripts/content_integrity.py
+      - name: Verify mathematical references and rendering
+        run: |
+          python scripts/math_content_integrity.py
+          hugo --contentDir tests/fixtures/math-content --destination /tmp/gui-math-fixture --buildDrafts --cleanDestinationDir
+          python - <<'PY'
+          from pathlib import Path
+
+          path = Path("/tmp/gui-math-fixture/pt/math-demo/index.html")
+          assert path.is_file(), f"Mathematical fixture page missing: {path}"
+          html = path.read_text(encoding="utf-8")
+          for fragment in (
+              'class="math-env math-env--definition"',
+              'class="math-env math-env--theorem"',
+              'class="math-env math-env--lemma"',
+              'class="math-env math-env--proposition"',
+              'class="math-env math-env--corollary"',
+              'class="math-env math-env--proof math-env--proof"',
+              'id="simple-theorem"',
+              'href="#simple-theorem"',
+              'href="#ref-euclid"',
+              'id="ref-euclid"',
+              "Teorema 1",
+              "Referências",
+          ):
+              assert fragment in html, f"Mathematical rendering fragment missing: {fragment}"
+          print("Validated mathematical environments, cross-references, and bibliography.")
+          PY
       - name: Test search logic
         run: |
           node --check assets/js/search.js
