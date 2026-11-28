@@ -33,7 +33,7 @@ def frontmatter(path: Path) -> tuple[dict, str]:
         elif value.lower() in ("true", "false"):
             metadata[key] = value.lower() == "true"
         else:
-            metadata[key] = value.strip('"\\'')
+            metadata[key] = value.strip().strip('"').strip("'")
     return metadata, body
 
 
