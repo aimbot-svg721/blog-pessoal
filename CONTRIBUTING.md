@@ -84,9 +84,9 @@ Prefira exemplos curtos que ajudem a reproduzir um cálculo ou experimento. Expl
 
 Use os shortcodes em sintaxe de bloco (com sinais de porcentagem) para que o conteúdo interno continue sendo interpretado como Markdown:
 
-\`\`\`text
+```text
 {{% definition id="natural-numbers" title="Objeto básico" %}}
-Uma definição pode conter texto, listas e fórmulas como $\\mathbb{N}$.
+Uma definição pode conter texto, listas e fórmulas como $\mathbb{N}$.
 {{% /definition %}}
 
 {{% theorem id="sum-even" title="Soma de pares" %}}
@@ -96,15 +96,15 @@ A soma de dois números pares é par.
 {{% proof %}}
 Escreva os números como $2a$ e $2b$. A soma é $2(a+b)$.
 {{% /proof %}}
-\`\`\`
+```
 
 Os ambientes disponíveis são definition, theorem, lemma, proposition, corollary e proof. Os cinco primeiros recebem numeração independente por artigo e aceitam id e title; a demonstração não é numerada. Dê um id curto, único e estável sempre que quiser apontar para um ambiente.
 
 Para ligar uma passagem a um resultado, use:
 
-\`\`\`text
+```text
 Como vemos em {{< mathref id="sum-even" label="Teorema da soma de pares" >}}, ...
-\`\`\`
+```
 
 Quando o resultado já apareceu antes, o rótulo é recuperado automaticamente. Para referências a um resultado que aparece depois, informe label explicitamente; o destino continua sendo validado no CI.
 
@@ -112,7 +112,7 @@ Quando o resultado já apareceu antes, o rótulo é recuperado automaticamente. 
 
 Cadastre as fontes no front matter TOML do artigo, com uma chave estável por referência:
 
-\`\`\`toml
+```toml
 [[references]]
 key = "euclid-elements"
 author = "Euclid"
@@ -120,14 +120,14 @@ title = "Elements"
 year = "c. 300 BCE"
 publisher = "Nome da edição consultada"
 url = "https://example.org/..."
-\`\`\`
+```
 
 Cite a chave no corpo e coloque o shortcode da bibliografia no ponto em que a lista deve aparecer:
 
-\`\`\`text
+```text
 A fonte é discutida em {{< cite "euclid-elements" >}}.
 
 {{< bibliography >}}
-\`\`\`
+```
 
 A numeração é gerada pela ordem das entradas em references. O CI verifica chaves repetidas, citações sem fonte, ausência da lista bibliográfica e destinos internos inexistentes. Registre a edição efetivamente consultada e prefira URLs estáveis; não invente dados editoriais para completar uma referência.
