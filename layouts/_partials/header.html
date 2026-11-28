@@ -1,4 +1,4 @@
-{{- $isBlog := or .IsHome (eq .Section "posts") -}}
+{{- $isBlog := or .IsHome (eq .Type "posts") -}}
 {{- $isOffTopic := false -}}
 {{- $activeCategory := "" -}}
 {{- if eq .Kind "term" -}}
