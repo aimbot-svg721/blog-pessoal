@@ -1,7 +1,7 @@
 {{- $desc := partial "description.html" . -}}
 {{- $title := cond .IsHome site.Title .Title -}}
 {{- $type := "website" -}}
-{{- if and .IsPage (eq .Section "posts") }}{{ $type = "article" }}{{ end -}}
+{{- if and .IsPage (eq .Type "posts") }}{{ $type = "article" }}{{ end -}}
 <meta name="description" content="{{ $desc }}">
 <meta property="og:title" content="{{ $title }}">
 <meta property="og:description" content="{{ $desc }}">

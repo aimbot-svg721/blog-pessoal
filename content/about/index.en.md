@@ -1,5 +1,6 @@
 +++
 title = "About"
+slug = "about"
 draft = true
 translationKey = "about"
 description = "A little about Scratch Paper and the way this public notebook is written."

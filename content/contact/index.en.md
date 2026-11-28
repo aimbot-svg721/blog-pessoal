@@ -1,5 +1,6 @@
 +++
 title = "Contact"
+slug = "contact"
 draft = true
 translationKey = "contact"
 description = "Contact information for the author of Scratch Paper."

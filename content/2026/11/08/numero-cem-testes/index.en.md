@@ -1,6 +1,7 @@
 +++
 title = "The number that passed a hundred tests"
 slug = "the-number-that-passed-a-hundred-tests"
+type = "posts"
 date = 2026-11-08
 draft = false
 translationKey = "numero-cem-testes"

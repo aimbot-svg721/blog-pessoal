@@ -1,5 +1,6 @@
 +++
 title = "Contato"
+slug = "contato"
 draft = true
 translationKey = "contact"
 description = "Informações sobre contato com o autor do Papel de Rascunho."

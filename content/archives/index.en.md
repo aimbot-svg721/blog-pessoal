@@ -1,5 +1,6 @@
 +++
 title = "Archive"
+slug = "archives"
 layout = "archive"
 draft = false
 translationKey = "archive"

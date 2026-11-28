@@ -1,5 +1,7 @@
 +++
 title = "O início do meu blog"
+slug = "meu-primeiro-artigo"
+type = "posts"
 date = 2026-11-09
 draft = false
 translationKey = "meu-primeiro-artigo"
