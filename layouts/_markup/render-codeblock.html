@@ -1,0 +1,13 @@
+{{- $language := .Type | default "text" -}}
+{{- $label := $language | upper -}}
+<div class="code-block">
+  <div class="code-block-header">
+    <span>{{ $label }}</span>
+    <button class="code-block-copy" type="button" data-copy-code
+      data-copy-label="{{ i18n "code_copy" }}"
+      data-copied-label="{{ i18n "code_copied" }}"
+      data-failed-label="{{ i18n "code_copy_failed" }}"
+      aria-label="{{ i18n "code_copy" }}">{{ i18n "code_copy" }}</button>
+  </div>
+  {{- highlight .Inner $language .Options -}}
+</div>
