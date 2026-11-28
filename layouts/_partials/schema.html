@@ -1,0 +1,25 @@
+{{- if and .IsPage (eq .Type "posts") -}}
+  {{- $schema := dict
+    "@context" "https://schema.org"
+    "@type" "BlogPosting"
+    "headline" .Title
+    "description" (partial "description.html" .)
+    "datePublished" (.Date.Format "2006-01-02T15:04:05Z07:00")
+    "dateModified" ((.Lastmod | default .Date).Format "2006-01-02T15:04:05Z07:00")
+    "mainEntityOfPage" .Permalink
+    "url" .Permalink
+    "inLanguage" site.Language.Lang
+    "isPartOf" (dict "@type" "Blog" "name" site.Title "url" site.Home.Permalink)
+  -}}
+<script type="application/ld+json">{{ $schema | jsonify | safeJS }}</script>
+{{- else if .IsHome -}}
+  {{- $schema := dict
+    "@context" "https://schema.org"
+    "@type" "WebSite"
+    "name" site.Title
+    "url" site.Home.Permalink
+    "inLanguage" site.Language.Lang
+    "description" site.Params.description
+  -}}
+<script type="application/ld+json">{{ $schema | jsonify | safeJS }}</script>
+{{- end -}}
