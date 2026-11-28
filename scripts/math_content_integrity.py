@@ -8,7 +8,7 @@ import tomllib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-POSTS = ROOT / "content"
+POSTS = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else ROOT / "content"
 SHORTCODE = re.compile(r"\{\{[<%]\s*(/)?([a-zA-Z][\w-]*)(.*?)\s*[>%]\}\}")
 ATTRIBUTE = re.compile(r'([a-zA-Z][\w-]*)="([^"]*)"')
 
@@ -53,6 +53,8 @@ def main() -> int:
             failures.append(f"{path.relative_to(ROOT)}: duplicate bibliography keys")
         if any(not key for key in keys):
             failures.append(f"{path.relative_to(ROOT)}: bibliography entry without key")
+        if any(not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", key) for key in keys if key):
+            failures.append(f"{path.relative_to(ROOT)}: bibliography keys must use lowercase letters, numbers, and hyphens")
         citation_keys = re.findall(r'\{\{<\s*cite\s+"([^"]+)"\s*>\}\}', body)
         for key in citation_keys:
             if key not in keys:
