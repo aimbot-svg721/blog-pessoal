@@ -9,7 +9,10 @@
       {{ with $terms }}<p class="post-cat">{{ (index . 0).LinkTitle }}</p>{{ end }}
       <h1 class="post-title">{{ .Title }}</h1>
       {{ if $isPost }}
-        <p class="post-date"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ partial "date.html" .Date }}</time></p>
+        <p class="post-date">
+          <time datetime="{{ .Date.Format "2006-01-02" }}">{{ partial "date.html" .Date }}</time>
+          <span class="post-reading-time">· {{ i18n "reading_time" .ReadingTime }}</span>
+        </p>
       {{ end }}
     </header>
 
@@ -33,6 +36,7 @@
         {{ range $i, $tag := $tags }}{{ if or (gt $i 0) $terms }} · {{ end }}<a href="{{ $tag.RelPermalink }}">#{{ $tag.LinkTitle }}</a>{{ end }}
         {{ if or $terms $tags }} · {{ end }}
         <time datetime="{{ .Date.Format "2006-01-02" }}">{{ partial "date.html" .Date }}</time>
+        · {{ i18n "reading_time" .ReadingTime }}
       </footer>
 
       {{- $currentPost := . -}}
@@ -64,14 +68,25 @@
         </section>
       {{- end }}
 
-      {{- $newerPosts := where site.RegularPages "Type" "posts" -}}
-      {{- $newerPosts = where $newerPosts "Date" "gt" .Date -}}
-      {{- range first 1 (sort $newerPosts "Date" "asc") }}
-        <nav class="post-next" aria-label="{{ i18n "next_post" }}">
-          <p class="post-next-label">{{ i18n "next_post" }}</p>
-          <ul class="cards post-next-cards">
-            {{ partial "card.html" . }}
-          </ul>
+      {{- $languagePosts := where site.RegularPages "Type" "posts" -}}
+      {{- $olderPosts := where $languagePosts "Date" "lt" .Date -}}
+      {{- $newerPosts := where $languagePosts "Date" "gt" .Date -}}
+      {{- $olderPost := first 1 (sort $olderPosts "Date" "desc") -}}
+      {{- $newerPost := first 1 (sort $newerPosts "Date" "asc") -}}
+      {{- if or $olderPost $newerPost }}
+        <nav class="post-navigation" aria-label="{{ i18n "post_navigation" }}">
+          {{ with $olderPost }}
+            <div class="post-navigation-item post-navigation-older">
+              <span class="post-next-label">{{ i18n "previous_post" }}</span>
+              {{ range . }}{{ partial "card.html" . }}{{ end }}
+            </div>
+          {{ end }}
+          {{ with $newerPost }}
+            <div class="post-navigation-item post-navigation-newer">
+              <span class="post-next-label">{{ i18n "next_post" }}</span>
+              {{ range . }}{{ partial "card.html" . }}{{ end }}
+            </div>
+          {{ end }}
         </nav>
       {{- end }}
     {{ end }}
