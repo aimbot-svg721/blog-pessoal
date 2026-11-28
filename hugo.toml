@@ -3,7 +3,8 @@ baseURL = "https://aimbot-svg721.github.io/blog-pessoal/"
 defaultContentLanguage = "pt"
 defaultContentLanguageInSubdir = true
 disableDefaultSiteRedirect = true
-disableKinds = ["taxonomy", "section", "rss"]
+disableKinds = ["taxonomy", "section"]
+rssLimit = 20
 
 [taxonomies]
   category = "categories"
@@ -31,6 +32,7 @@ disableKinds = ["taxonomy", "section", "rss"]
     path = "/tags/**"
 
 [outputs]
+  home = ["html", "rss"]
   term = ["html"]
 
 [markup.goldmark.extensions.passthrough]
