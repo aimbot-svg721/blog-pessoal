@@ -1,0 +1,13 @@
+{{- $id := .Get "id" -}}
+{{- $label := .Get "label" -}}
+{{- $known := false -}}
+{{- with (.Page.Store.Get "math-environments") -}}
+  {{- $known = index . $id -}}
+{{- end -}}
+{{- if $known -}}
+  {{- $label = $known.label -}}
+{{- else if not $label -}}
+  {{- errorf "mathref %q needs a label when its target has not been rendered yet (%s)" $id .Position -}}
+  {{- $label = $id -}}
+{{- end -}}
+<a class="math-ref" href="#{{ $id }}">{{ $label }}</a>
