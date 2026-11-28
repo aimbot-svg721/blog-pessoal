@@ -59,7 +59,7 @@ def main() -> int:
         for key in citation_keys:
             if key not in keys:
                 failures.append(f"{path.relative_to(ROOT)}: citation key {key!r} has no matching reference")
-        if citation_keys and not re.search(r"\{\{<\s*bibliography\s*>\}\}", body):
+        if (citation_keys or keys) and not re.search(r"\{\{<\s*bibliography\s*>\}\}", body):
             failures.append(f"{path.relative_to(ROOT)}: citations exist but bibliography shortcode is missing")
 
         environment_ids = set()
