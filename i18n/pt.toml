@@ -135,6 +135,3 @@ other = "resultados encontrados"
 other = "Artigo anterior"
 [post_navigation]
 other = "Navegação entre artigos"
-[reading_time]
-one = "{{ .Count }} min de leitura"
-other = "{{ .Count }} min de leitura"
