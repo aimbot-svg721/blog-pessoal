@@ -1,6 +1,6 @@
 {{ define "main" }}
   {{- $entries := slice -}}
-  {{- range where site.RegularPages "Section" "posts" -}}
+  {{- range where site.RegularPages "Type" "posts -}}
     {{- if .Title -}}
     {{- $description := .Description | plainify | htmlUnescape -}}
     {{- if not $description -}}

@@ -1,5 +1,6 @@
 +++
 title = "Search"
+slug = "search"
 layout = "search"
 draft = false
 translationKey = "search"

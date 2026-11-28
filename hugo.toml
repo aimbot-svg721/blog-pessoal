@@ -35,9 +35,9 @@ disableKinds = ["taxonomy", "section", "rss"]
   home_featured_in_list = false
 
 [languages.en]
+  # Both languages share content/; English translations use the .en.md suffix.
   title = "GuiOnMaths"
   weight = 1
-  contentDir = "content/en"
   [languages.en.params]
     hreflang = "en"
     og_locale = "en_US"
@@ -52,7 +52,6 @@ disableKinds = ["taxonomy", "section", "rss"]
 [languages.pt]
   title = "GuiOnMaths"
   weight = 2
-  contentDir = "content/pt"
   [languages.pt.params]
     hreflang = "pt-BR"
     og_locale = "pt_BR"
