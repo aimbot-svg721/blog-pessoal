@@ -35,6 +35,12 @@ jobs:
           hugo version
       - name: Build
         run: hugo --gc --minify
+      - name: Validate editorial taxonomy and post tools
+        run: |
+          ruby --version
+          ruby scripts/tag_catalog.rb --check
+          ruby tests/tag_catalog.test.rb
+          ruby tests/new_post.test.rb
       - name: Verify generated pages
         run: |
           echo "Generated search and tag pages:"
