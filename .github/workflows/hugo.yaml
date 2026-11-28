@@ -35,6 +35,25 @@ jobs:
           hugo version
       - name: Build
         run: hugo --gc --minify
+      - name: Verify mathematical and editorial media assets
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+
+          articles = [
+              Path("public/pt/o-numero-que-passou-em-cem-testes/index.html"),
+              Path("public/en/the-number-that-passed-a-hundred-tests/index.html"),
+              Path("public/pt/entendendo-a-suposta-prova-da-hipotese-de-riemann/index.html"),
+          ]
+          for path in articles:
+              html = path.read_text(encoding="utf-8")
+              assert "katex.min.css" in html, f"KaTeX stylesheet missing from {path}"
+              assert "katex.min.js" in html, f"KaTeX runtime missing from {path}"
+              assert "code-copy" in html, f"Code-copy script missing from {path}"
+              assert "min de leitura" not in html.lower(), f"Reading-time label remains in {path}"
+              assert "min read" not in html.lower(), f"Reading-time label remains in {path}"
+              print(f"Validated mathematical and editorial assets: {path}")
+          PY
       - name: Validate editorial taxonomy and post tools
         run: |
           ruby --version
