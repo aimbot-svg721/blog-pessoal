@@ -36,7 +36,7 @@ def tags_in(path)
   raise "#{path}: front matter ausente ou inválido" unless front
 
   block = front[1]
-  array = block.match(/^tags\s*=\s*\[([^\]]*)\]/m)
+  array = block.match(/^(?:tags\s*=|tags:)\s*\[([^\]]*)\]/m)
   return array[1].scan(/["']([^"']+)["']/).flatten if array
 
   yaml_tags = block.match(/^tags:\s*\r?\n((?:[ \t]+-.*\r?\n?)*)/m)
