@@ -120,7 +120,9 @@ jobs:
           for language, titles in expected.items():
               feed_path = Path(f"public/{language}/index.xml")
               assert feed_path.is_file(), f"Missing {language} RSS feed"
-              root = ET.parse(feed_path).getroot()
+              feed_text = feed_path.read_text(encoding="utf-8")
+              print(f"RSS preview {language}: {feed_text[:240]!r}")
+              root = ET.fromstring(feed_text)
               feed_titles = [item.findtext("title") for item in root.findall("./channel/item")]
               for title in titles:
                   assert title in feed_titles, f"Missing {title!r} from {language} RSS feed"
