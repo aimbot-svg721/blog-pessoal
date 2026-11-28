@@ -28,6 +28,8 @@
   {{ $css := resources.Get "css/main.css" | minify | fingerprint }}
   <link rel="stylesheet" href="{{ $css.RelPermalink }}">
   {{ $noop := .WordCount }}
+  {{ $codeCopy := resources.Get "js/code-copy.js" | minify | fingerprint }}
+  <script defer src="{{ $codeCopy.RelPermalink }}"></script>
   {{ if and .IsPage (eq .Section "posts") }}
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css">
