@@ -1345,3 +1345,65 @@ a { text-decoration-skip-ink: auto; }
   scrollbar-width: thin;
 }
 .prose .katex-display > .katex { white-space: nowrap; }
+
+
+/* Mathematical statements: quiet, readable blocks with stable anchor targets. */
+.math-env {
+  margin: 1.8rem 0;
+  padding: .85rem 1.1rem .7rem;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: 3px;
+  background: var(--surface);
+  scroll-margin-top: 5.5rem;
+}
+.math-env--definition { border-left-color: var(--border-strong); }
+.math-env--lemma { border-left-color: var(--accent); }
+.math-env--proposition { border-left-color: var(--brass); }
+.math-env--corollary { border-left-color: var(--link-hover); }
+.math-env--proof {
+  border: 0;
+  border-left: 2px solid var(--border-strong);
+  border-radius: 0;
+  background: transparent;
+  padding: .2rem 0 .2rem 1.1rem;
+}
+.math-env-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .25rem .55rem;
+  margin: 0 0 .55rem;
+  font-family: var(--font-sans);
+  font-size: .88rem;
+  line-height: 1.4;
+}
+.math-env-label { font-weight: 700; color: var(--text); }
+.math-env-title { color: var(--text-2); font-style: italic; }
+.math-env-content > :first-child { margin-top: 0; }
+.math-env-content > :last-child { margin-bottom: 0; }
+.math-env-content p { margin-bottom: .8rem; }
+.math-env--proof .math-env-heading { margin-bottom: .35rem; }
+.math-env--proof .math-env-label { font-style: italic; }
+.math-env--proof .math-env-content::after {
+  content: "□";
+  display: block;
+  margin-top: .35rem;
+  text-align: right;
+  font-family: var(--font-serif);
+}
+.math-ref, .citation { white-space: nowrap; font-size: .92em; }
+.math-ref { text-decoration-style: dotted !important; }
+.bibliography { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--border); }
+.bibliography h2 { margin-top: 0 !important; }
+.bibliography ol { padding-left: 1.6rem; }
+.bibliography li {
+  padding: .25rem 0 .45rem .25rem;
+  font-size: .9em;
+  line-height: 1.55;
+  scroll-margin-top: 5.5rem;
+}
+.reference-title { font-style: italic; }
+.reference-year, .reference-publisher { color: var(--text-2); }
+.citation { text-decoration: none !important; vertical-align: baseline; }
+.citation:hover { text-decoration: underline !important; }
