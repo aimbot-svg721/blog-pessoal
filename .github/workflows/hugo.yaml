@@ -98,6 +98,51 @@ jobs:
           assert any(any(topic["label"] == "IMO" for topic in entry["topics"]) for entry in portuguese), "IMO tag missing from Portuguese search index"
           assert any(any(topic["label"] == "Cone-Sul" for topic in entry["topics"]) for entry in portuguese), "Cone-Sul tag missing from Portuguese search index"
           PY
+      - name: Verify RSS and structured metadata
+        run: |
+          python - <<'PY'
+          import json
+          import xml.etree.ElementTree as ET
+          from pathlib import Path
+
+          expected = {
+              "pt": [
+                  "O início do meu blog",
+                  "O número que passou em cem testes",
+                  "Entendendo a suposta prova da hipótese de Riemann",
+              ],
+              "en": [
+                  "Begin of the my Blog",
+                  "The number that passed a hundred tests",
+              ],
+          }
+
+          for language, titles in expected.items():
+              feed_path = Path(f"public/{language}/index.xml")
+              assert feed_path.is_file(), f"Missing {language} RSS feed"
+              root = ET.parse(feed_path).getroot()
+              feed_titles = [item.findtext("title") for item in root.findall("./channel/item")]
+              for title in titles:
+                  assert title in feed_titles, f"Missing {title!r} from {language} RSS feed"
+              print(f"Validated {language} RSS feed: {len(feed_titles)} items")
+
+          article_paths = [
+              Path("public/pt/meu-primeiro-artigo/index.html"),
+              Path("public/en/my-first-article/index.html"),
+              Path("public/pt/o-numero-que-passou-em-cem-testes/index.html"),
+              Path("public/en/the-number-that-passed-a-hundred-tests/index.html"),
+              Path("public/pt/entendendo-a-suposta-prova-da-hipotese-de-riemann/index.html"),
+          ]
+          for path in article_paths:
+              html = path.read_text(encoding="utf-8")
+              assert 'application/ld+json' in html, f"Missing JSON-LD on {path}"
+              assert 'name="description"' in html, f"Missing meta description on {path}"
+              payload = html.split('application/ld+json', 1)[1].split('>', 1)[1].split('</script>', 1)[0]
+              data = json.loads(payload)
+              assert data.get("@type") == "BlogPosting", f"Wrong JSON-LD type on {path}"
+              assert data.get("headline") and data.get("datePublished"), f"Incomplete article metadata on {path}"
+              print(f"Validated structured article metadata: {path}")
+          PY
       - name: Test search logic
         run: |
           node --check assets/js/search.js
