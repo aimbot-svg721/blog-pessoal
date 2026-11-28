@@ -141,3 +141,20 @@ other = "Copy"
 other = "Copied"
 [code_copy_failed]
 other = "Copy failed"
+
+[math_theorem]
+other = "Theorem"
+[math_lemma]
+other = "Lemma"
+[math_proposition]
+other = "Proposition"
+[math_definition]
+other = "Definition"
+[math_corollary]
+other = "Corollary"
+[math_proof]
+other = "Proof"
+[references]
+other = "References"
+[citation]
+other = "Reference"
