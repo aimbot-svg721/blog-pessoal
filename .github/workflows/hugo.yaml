@@ -137,7 +137,7 @@ jobs:
           for path in article_paths:
               html = path.read_text(encoding="utf-8")
               assert 'application/ld+json' in html, f"Missing JSON-LD on {path}"
-              assert 'name="description"' in html, f"Missing meta description on {path}"
+              assert re.search(r'<meta[^>]+name=[\"\']?description', html), f"Missing meta description on {path}"
               payload = html.split('application/ld+json', 1)[1].split('>', 1)[1].split('</script>', 1)[0]
               data = json.loads(payload)
               assert data.get("@type") == "BlogPosting", f"Wrong JSON-LD type on {path}"
