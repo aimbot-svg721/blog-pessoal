@@ -180,10 +180,7 @@ jobs:
           python - <<'PY'
           from pathlib import Path
 
-          path = Path("/tmp/gui-math-fixture/pt/math-demo/index.html")
-          assert path.is_file(), f"Mathematical fixture page missing: {path}"
-          html = path.read_text(encoding="utf-8")
-          for fragment in (
+          common_fragments = (
               'class="math-env math-env--definition"',
               'class="math-env math-env--theorem"',
               'class="math-env math-env--lemma"',
@@ -194,11 +191,17 @@ jobs:
               'href="#simple-theorem"',
               'href="#ref-euclid"',
               'id="ref-euclid"',
-              "Teorema 1",
-              "Referências",
+          )
+          for language, labels in (
+              ("pt", ("Teorema 1", "Referências")),
+              ("en", ("Theorem 1", "References")),
           ):
-              assert fragment in html, f"Mathematical rendering fragment missing: {fragment}"
-          print("Validated mathematical environments, cross-references, and bibliography.")
+              path = Path(f"/tmp/gui-math-fixture/{language}/math-demo/index.html")
+              assert path.is_file(), f"Mathematical fixture page missing: {path}"
+              html = path.read_text(encoding="utf-8")
+              for fragment in common_fragments + labels:
+                  assert fragment in html, f"Mathematical rendering fragment missing from {language}: {fragment}"
+              print(f"Validated mathematical environments, cross-references, and bibliography ({language}).")
           PY
       - name: Test search logic
         run: |
