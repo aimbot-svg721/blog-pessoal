@@ -135,3 +135,9 @@ other = "resultados encontrados"
 other = "Artigo anterior"
 [post_navigation]
 other = "Navegação entre artigos"
+[code_copy]
+other = "Copiar"
+[code_copied]
+other = "Copiado"
+[code_copy_failed]
+other = "Falha ao copiar"
