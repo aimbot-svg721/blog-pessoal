@@ -9,12 +9,26 @@ disableKinds = ["taxonomy", "section", "rss"]
   category = "categories"
   tag = "tags"
 
-[permalinks]
-  [permalinks.page]
-    posts = "/:slug/"
-  [permalinks.term]
-    categories = "/:slug/"
-    tags = "/tags/:slug/"
+# Use URL patterns matched against logical content paths. Posts live in
+# date-based bundles at the content root, but keep their existing short URLs.
+[[permalinks]]
+  pattern = "/:slug/"
+  [permalinks.target]
+    kind = "page"
+    path = "/[0-9][0-9][0-9][0-9]/**"
+
+# Preserve the existing category and tag term URLs.
+[[permalinks]]
+  pattern = "/:slug/"
+  [permalinks.target]
+    kind = "term"
+    path = "/categories/**"
+
+[[permalinks]]
+  pattern = "/tags/:slug/"
+  [permalinks.target]
+    kind = "term"
+    path = "/tags/**"
 
 [outputs]
   term = ["html"]
