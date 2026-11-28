@@ -13,14 +13,31 @@ POSTS = ROOT / "content"
 
 def frontmatter(path: Path) -> tuple[dict, str]:
     source = path.read_text(encoding="utf-8")
-    match = re.match(r"\A\+\+\+\s*\n(.*?)\n\+\+\+\s*\n(.*)\Z", source, re.S)
+    match = re.match(r"\A(\+\+\+|---)\s*\n(.*?)\n\1\s*\n(.*)\Z", source, re.S)
     if not match:
-        raise ValueError(f"{path.relative_to(ROOT)}: front matter TOML ausente ou inválido")
-    return tomllib.loads(match.group(1)), match.group(2)
+        raise ValueError(f"{path.relative_to(ROOT)}: front matter ausente ou inválido")
+    delimiter, raw, body = match.groups()
+    if delimiter == "+++":
+        return tomllib.loads(raw), body
+
+    # The repository has both TOML and YAML front matter. Parse the simple
+    # scalar and inline-list fields used by its date-bundle articles.
+    metadata: dict = {}
+    for line in raw.splitlines():
+        item = re.match(r"^([A-Za-z][A-Za-z0-9_-]*):\s*(.*?)\s*$", line)
+        if not item:
+            continue
+        key, value = item.groups()
+        if value.startswith("[") and value.endswith("]"):
+            metadata[key] = re.findall(r"""["']([^"']*)["']""", value)
+        elif value.lower() in ("true", "false"):
+            metadata[key] = value.lower() == "true"
+        else:
+            metadata[key] = value.strip('"\\'')
+    return metadata, body
 
 
 def image_targets(body: str):
-    # Markdown images and HTML img tags. Remote/data URLs are intentionally ignored.
     patterns = [
         r"!\[[^\]]*\]\(([^)\s]+)(?:\s+[^)]*)?\)",
         r"<img\b[^>]*?\bsrc=[\"']([^\"']+)[\"']",
