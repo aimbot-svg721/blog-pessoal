@@ -175,6 +175,7 @@ jobs:
       - name: Verify mathematical references and rendering
         run: |
           python scripts/math_content_integrity.py
+          python scripts/math_content_integrity.py tests/fixtures/math-content
           hugo --contentDir tests/fixtures/math-content --destination /tmp/gui-math-fixture --buildDrafts --cleanDestinationDir
           python - <<'PY'
           from pathlib import Path
@@ -188,7 +189,7 @@ jobs:
               'class="math-env math-env--lemma"',
               'class="math-env math-env--proposition"',
               'class="math-env math-env--corollary"',
-              'class="math-env math-env--proof math-env--proof"',
+              'class="math-env math-env--proof"',
               'id="simple-theorem"',
               'href="#simple-theorem"',
               'href="#ref-euclid"',
