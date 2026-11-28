@@ -1,0 +1,13 @@
+{{- $key := .Get 0 -}}
+{{- $references := .Page.Params.references | default (slice) -}}
+{{- $found := false -}}
+{{- range $index, $reference := $references -}}
+  {{- if eq (printf "%v" $reference.key) $key -}}
+    {{- $found = true -}}
+    <a class="citation" href="#ref-{{ $key }}" aria-label="{{ i18n "citation" }} {{ add $index 1 }}">[{{ add $index 1 }}]</a>
+  {{- end -}}
+{{- end -}}
+{{- if not $found -}}
+  {{- errorf "Unknown bibliography key %q in %s" $key .Page.File.Path -}}
+  <span class="citation citation--missing">[?]</span>
+{{- end -}}
