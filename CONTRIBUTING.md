@@ -82,20 +82,20 @@ Prefira exemplos curtos que ajudem a reproduzir um cálculo ou experimento. Expl
 
 ## Ambientes matemáticos, referências e referências cruzadas
 
-Use os shortcodes em sintaxe de bloco (com sinais de porcentagem) para que o conteúdo interno continue sendo interpretado como Markdown:
+Use os shortcodes em sintaxe de bloco (com sinais angulares) e o conteúdo interno é convertido em Markdown pelo próprio shortcode:
 
 ```text
-{{% definition id="natural-numbers" title="Objeto básico" %}}
+{{< definition id="natural-numbers" title="Objeto básico"  >}}
 Uma definição pode conter texto, listas e fórmulas como $\mathbb{N}$.
-{{% /definition %}}
+{{< /definition  >}}
 
-{{% theorem id="sum-even" title="Soma de pares" %}}
+{{< theorem id="sum-even" title="Soma de pares"  >}}
 A soma de dois números pares é par.
-{{% /theorem %}}
+{{< /theorem  >}}
 
-{{% proof %}}
+{{< proof  >}}
 Escreva os números como $2a$ e $2b$. A soma é $2(a+b)$.
-{{% /proof %}}
+{{< /proof  >}}
 ```
 
 Os ambientes disponíveis são definition, theorem, lemma, proposition, corollary e proof. Os cinco primeiros recebem numeração independente por artigo e aceitam id e title; a demonstração não é numerada. Dê um id curto, único e estável sempre que quiser apontar para um ambiente.
