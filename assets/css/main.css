@@ -1233,3 +1233,44 @@ a { text-decoration-skip-ink: auto; }
     grid-row: auto;
   }
 }
+
+
+/* Third-round reading details and chronological navigation. */
+.post-reading-time {
+  color: var(--text-2);
+  font: 500 .68rem/1.35 var(--font-mono);
+}
+.post-navigation {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  width: 100%;
+  max-width: var(--measure);
+  margin: var(--s-7) auto 0;
+}
+.post-navigation-item { min-width: 0; }
+.post-navigation-item .post-next-label {
+  display: block;
+  margin: 0 0 .55rem;
+  color: var(--text-2);
+  font: 600 .68rem/1.3 var(--font-mono);
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+.post-navigation-item .card {
+  min-height: 0;
+  height: 100%;
+  padding: .85rem;
+}
+.post-navigation-item .card-title { font-size: 1rem; }
+.post-navigation-newer { text-align: right; }
+.post-navigation-newer .card { text-align: left; }
+@media (min-width: 1024px) {
+  .post-navigation {
+    width: min(var(--measure), calc(100vw - var(--toc) - var(--toc) - 4rem));
+  }
+}
+@media (max-width: 600px) {
+  .post-navigation { grid-template-columns: minmax(0, 1fr); }
+  .post-navigation-newer { text-align: left; }
+}

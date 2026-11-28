@@ -151,6 +151,8 @@ jobs:
               assert data.get("headline") and data.get("datePublished"), f"Incomplete article metadata on {path}"
               print(f"Validated structured article metadata: {path}")
           PY
+      - name: Verify editorial content integrity
+        run: python scripts/content_integrity.py
       - name: Test search logic
         run: |
           node --check assets/js/search.js

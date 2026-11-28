@@ -130,3 +130,11 @@ other = "Não foi possível carregar o índice de pesquisa. Atualize a página e
 other = "resultado encontrado"
 [search_result_many]
 other = "resultados encontrados"
+
+[previous_post]
+other = "Artigo anterior"
+[post_navigation]
+other = "Navegação entre artigos"
+[reading_time]
+one = "{{ .Count }} min de leitura"
+other = "{{ .Count }} min de leitura"

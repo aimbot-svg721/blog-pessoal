@@ -130,3 +130,11 @@ other = "The search index could not be loaded. Refresh the page and try again."
 other = "result found"
 [search_result_many]
 other = "results found"
+
+[previous_post]
+other = "Previous post"
+[post_navigation]
+other = "Post navigation"
+[reading_time]
+one = "{{ .Count }} min read"
+other = "{{ .Count }} min read"
