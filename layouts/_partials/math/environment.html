@@ -7,7 +7,10 @@
   {{- $count = add (default 0 ($page.Store.Get $counterKey)) 1 -}}
   {{- $page.Store.Set $counterKey $count -}}
 {{- end -}}
-{{- $id := .id | default (printf "%s-%d" $kind $count | anchorize) -}}
+{{- $id := .id | default "" -}}
+{{- if and (not $id) (not $isProof) -}}
+  {{- $id = printf "%s-%d" $kind $count | anchorize -}}
+{{- end -}}
 {{- $labelKey := printf "math_%s" $kind -}}
 {{- $label := i18n $labelKey -}}
 {{- $displayLabel := $label -}}
@@ -15,7 +18,7 @@
   {{- $displayLabel = printf "%s %d" $label $count -}}
   {{- $page.Store.SetInMap "math-environments" $id (dict "label" $displayLabel "kind" $kind "number" $count) -}}
 {{- end -}}
-<div class="math-env math-env--{{ $kind }}{{ if $isProof }} math-env--proof{{ end }}"{{ with $id }} id="{{ . }}"{{ end }}>
+<div class="math-env math-env--{{ $kind }}"{{ with $id }} id="{{ . }}"{{ end }}>
   <div class="math-env-heading">
     <span class="math-env-label">{{ $displayLabel }}</span>
     {{- with .title }}<span class="math-env-title">{{ . }}</span>{{ end -}}
