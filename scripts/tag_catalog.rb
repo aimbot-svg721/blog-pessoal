@@ -27,7 +27,7 @@ def entries
 end
 
 def tag_map(language)
-  entries.to_h { |entry| [entry.fetch(language), entry] }
+  entries.to_h { |entry| [entry.fetch(language.to_sym), entry] }
 end
 
 def tags_in(path)
