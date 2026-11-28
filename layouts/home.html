@@ -1,5 +1,5 @@
 {{ define "main" }}
-  {{- $posts := (where site.RegularPages "Type" "posts).ByDate.Reverse -}}
+  {{- $posts := (where site.RegularPages "Type" "posts").ByDate.Reverse -}}
   {{- $n := site.Params.home_featured | default 3 -}}
   {{- $manualFeatured := where $posts "Params.featured" true -}}
   {{- $featured := first $n $posts -}}
