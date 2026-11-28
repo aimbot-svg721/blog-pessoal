@@ -21,7 +21,7 @@ abort('Informe o título em português.') unless title && !title.strip.empty?
 abort('Argumentos extras não reconhecidos.') unless ARGV.empty?
 date = Date.iso8601(options[:date])
 slugify = lambda do |value|
-  value.downcase.unicode_normalize(:nfkd).gsub(/\p{Mn}/, '').gsub(/[^a-z0-9]+/, '-').gsub(/\A-|-$|/, '')
+  value.downcase.unicode_normalize(:nfkd).gsub(/\p{Mn}/, '').gsub(/[^a-z0-9]+/, '-').gsub(/\A-+|-+\z/, '')
 end
 slug = options[:slug] || slugify.call(title)
 abort('Slug inválido.') unless slug.match?(/\A[a-z0-9]+(?:-[a-z0-9]+)*\z/)
