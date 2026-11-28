@@ -18,29 +18,29 @@ url = "https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0086"
 
 +++
 
-{{% definition id="natural-numbers" title="A basic object" %}}
+{{< definition id="natural-numbers" title="A basic object"  >}}
 The natural numbers are the elements of the set $\mathbb{N}$.
-{{% /definition %}}
+{{< /definition  >}}
 
-{{% theorem id="simple-theorem" title="A test statement" %}}
+{{< theorem id="simple-theorem" title="A test statement"  >}}
 For every integer $n$, we have $n+n=2n$.
-{{% /theorem %}}
+{{< /theorem  >}}
 
-{{% lemma id="simple-lemma" %}}
+{{< lemma id="simple-lemma"  >}}
 The sum of two even integers is even.
-{{% /lemma %}}
+{{< /lemma  >}}
 
-{{% proposition id="simple-proposition" %}}
+{{< proposition id="simple-proposition"  >}}
 If $a=b$, then $a+c=b+c$.
-{{% /proposition %}}
+{{< /proposition  >}}
 
-{{% corollary id="simple-corollary" %}}
+{{< corollary id="simple-corollary"  >}}
 The sum of four even integers is even.
-{{% /corollary %}}
+{{< /corollary  >}}
 
-{{% proof %}}
+{{< proof  >}}
 Write the even integers as $2a$ and $2b$. Their sum is $2(a+b)$.
-{{% /proof %}}
+{{< /proof  >}}
 
 The statement above is {{< mathref id="simple-theorem" label="the theorem" >}}, and the basic object is {{< mathref id="natural-numbers" label="the definition" >}}. A source is cited here {{< cite "euclid" >}}.
 
