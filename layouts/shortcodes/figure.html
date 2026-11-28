@@ -1,0 +1,20 @@
+{{- $src := .Get "src" | default "" -}}
+{{- $alt := .Get "alt" | default "" -}}
+{{- $caption := .Get "caption" | default "" -}}
+{{- $credit := .Get "credit" | default "" -}}
+{{- $link := .Get "link" | default "" -}}
+<figure class="article-figure">
+  {{- if $link }}
+    <a href="{{ $link | safeURL }}">
+      <img src="{{ $src | relURL }}" alt="{{ $alt }}" loading="lazy" decoding="async">
+    </a>
+  {{- else }}
+    <img src="{{ $src | relURL }}" alt="{{ $alt }}" loading="lazy" decoding="async">
+  {{- end }}
+  {{- if or $caption $credit }}
+    <figcaption>
+      {{- with $caption }}<span class="figure-caption">{{ . }}</span>{{ end }}
+      {{- with $credit }}<span class="figure-credit">{{ . | markdownify }}</span>{{ end }}
+    </figcaption>
+  {{- end }}
+</figure>

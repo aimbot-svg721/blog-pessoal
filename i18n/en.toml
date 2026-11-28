@@ -135,3 +135,9 @@ other = "results found"
 other = "Previous post"
 [post_navigation]
 other = "Post navigation"
+[code_copy]
+other = "Copy"
+[code_copied]
+other = "Copied"
+[code_copy_failed]
+other = "Copy failed"
