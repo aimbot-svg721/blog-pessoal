@@ -105,7 +105,7 @@ O determinante registra a orientação e a área orientada do paralelogramo form
 $$
 \frac{X\cdot Y}{[X,Y]}
 $$
-é a cotangente desse ângulo. O fato de $H$ estar estritamente no interior de $SCT$ garante os sinais necessários nas razões que aparecerão abaixo. Usaremos essa notação na demonstração do {{< mathref id="relacoes-uv" >}}.
+é a cotangente desse ângulo. O fato de $H$ estar estritamente no interior de $SCT$ garante os sinais necessários nas razões que aparecerão abaixo. Usaremos essa notação na demonstração do {{< mathref id="determinante-orientado" >}}.
 
 Defina
 $$
