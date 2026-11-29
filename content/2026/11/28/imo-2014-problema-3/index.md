@@ -61,7 +61,7 @@ $$
 $$
 Prove que a reta $BD$ é tangente à circunferência circunscrita ao triângulo $TSH$.
 
-O enunciado é o IMO 2014/3; a página oficial reúne os problemas daquela edição [1]. Também deixo a [discussão da comunidade do AoPS](https://artofproblemsolving.com/community/c6h596927p3542092) indicada entre as referências [2], pois comparar abordagens é uma parte valiosa do estudo de um problema olímpico.
+O enunciado é o IMO 2014/3; a página oficial reúne os problemas daquela edição {{< cite "imo-2014" >}}. Também deixo a [discussão da comunidade do AoPS](https://artofproblemsolving.com/community/c6h596927p3542092) indicada entre as referências {{< cite "aops-discussion" >}}, pois comparar abordagens é uma parte valiosa do estudo de um problema olímpico.
 
 ## 1. Escolha de coordenadas
 
@@ -105,7 +105,7 @@ O determinante registra a orientação e a área orientada do paralelogramo form
 $$
 \frac{X\cdot Y}{[X,Y]}
 $$
-é a cotangente desse ângulo. O fato de $H$ estar estritamente no interior de $SCT$ garante os sinais necessários nas razões que aparecerão abaixo.
+é a cotangente desse ângulo. O fato de $H$ estar estritamente no interior de $SCT$ garante os sinais necessários nas razões que aparecerão abaixo. Usaremos essa notação na demonstração do {{< mathref id="relacoes-uv" >}}.
 
 Defina
 $$
@@ -175,7 +175,7 @@ isto é, (2).
 
 ## 3. A identidade que conecta os parâmetros
 
-As equações (1) e (2) parecem quase simétricas. O ponto decisivo é combiná-las de modo que os termos com $L$ desapareçam.
+As equações do {{< mathref id="relacoes-uv" >}} parecem quase simétricas. O ponto decisivo é combiná-las de modo que os termos com $L$ desapareçam.
 
 Multiplicando (1) por $v$ e (2) por $u$, e subtraindo uma da outra, encontramos
 $$
@@ -206,7 +206,7 @@ Essa é a passagem que torna a escolha de coordenadas realmente útil. Até aqui
 
 ## 4. Encontrando a circunferência
 
-Vamos calcular os quadrados das distâncias de $S$ e $T$ à origem. Pela identidade anterior,
+A {{< mathref id="identidade-chave" >}} permite calcular diretamente os quadrados das distâncias de $S$ e $T$ à origem. Vamos calcular os quadrados das distâncias de $S$ e $T$ à origem. Pela identidade anterior,
 $$
 \begin{aligned}
 HS^2
@@ -250,6 +250,8 @@ Como $uv<1$, o raio é positivo. Portanto, essa equação representa uma circunf
 
 ## 5. A tangência
 
+A equação obtida no {{< mathref id="equacao-circunferencia" >}} já determina a posição do centro. Podemos, então, concluir:
+
 {{< corollary id="tangencia-bd" title="A reta BD é tangente em H" >}}
 A reta $BD$ é tangente à circunferência circunscrita ao triângulo $TSH$ no ponto $H$.
 {{< /corollary >}}
@@ -272,8 +274,8 @@ O aspecto mais delicado não é a expansão algébrica, mas a escolha de parâme
 
 Também vale observar o papel da hipótese $H\in\operatorname{int}(SCT)$. Ela não é decorativa: garante que $H$ está entre $B$ e $D$, impede a degeneração de $S,H,T$ e fixa os sinais dos determinantes usados na demonstração.
 
-Para comparar esta abordagem com outras, consulte a discussão indicada no AoPS [2] e a solução coordenada do EulerSolve [3]. Esta última informa que sua solução foi conferida com as soluções oficiais da shortlist. A página oficial da IMO disponibiliza os problemas e os arquivos da edição de 2014 [1].
+Para comparar esta abordagem com outras, consulte a discussão indicada no AoPS {{< cite "aops-discussion" >}} e a solução coordenada do EulerSolve {{< cite "eulersolve" >}}. Esta última informa que sua solução foi conferida com as soluções oficiais da shortlist. A página oficial da IMO disponibiliza os problemas e os arquivos da edição de 2014 {{< cite "imo-2014" >}}.
 
-Por fim, uma nota sobre a escrita: *The OTIS Excerpts*, de Evan Chen, dedica seu primeiro capítulo a observações sobre demonstrações e estilo matemático. Não é uma referência de geometria — o próprio livro deixa claro que esse assunto fica fora de seu escopo —, mas é uma boa referência para pensar sobre o nível de detalhe que uma solução deve apresentar [4]. Neste texto, tentei deixar explícitas as passagens em que as hipóteses geométricas entram nas contas, em vez de esconder tudo sob a expressão “após simplificar”.
+Por fim, uma nota sobre a escrita: *The OTIS Excerpts*, de Evan Chen, dedica seu primeiro capítulo a observações sobre demonstrações e estilo matemático. Não é uma referência de geometria — o próprio livro deixa claro que esse assunto fica fora de seu escopo —, mas é uma boa referência para pensar sobre o nível de detalhe que uma solução deve apresentar {{< cite "otis-excerpts" >}}. Neste texto, tentei deixar explícitas as passagens em que as hipóteses geométricas entram nas contas, em vez de esconder tudo sob a expressão “após simplificar”.
 
 {{< bibliography >}}
