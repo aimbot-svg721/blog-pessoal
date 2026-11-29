@@ -105,7 +105,7 @@ The determinant records orientation and the oriented area of the parallelogram s
 $$
 \frac{X\cdot Y}{[X,Y]}
 $$
-is the cotangent of that angle. The fact that $H$ lies strictly inside $SCT$ guarantees the signs needed in the ratios below. We will use this notation in the proof of the {{< mathref id="relacoes-uv" >}}.
+is the cotangent of that angle. The fact that $H$ lies strictly inside $SCT$ guarantees the signs needed in the ratios below. We will use this notation in the proof of the {{< mathref id="determinante-orientado" >}}.
 
 Set
 $$
