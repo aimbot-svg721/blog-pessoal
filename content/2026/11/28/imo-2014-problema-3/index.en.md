@@ -61,7 +61,7 @@ $$
 $$
 Prove that the line $BD$ is tangent to the circumcircle of triangle $TSH$.
 
-This is IMO 2014/3; the official page collects the problems from that edition [1]. I have also listed the [AoPS community discussion](https://artofproblemsolving.com/community/c6h596927p3542092) among the references [2], since comparing approaches is a valuable part of studying an olympiad problem.
+This is IMO 2014/3; the official page collects the problems from that edition {{< cite "imo-2014" >}}. I have also listed the [AoPS community discussion](https://artofproblemsolving.com/community/c6h596927p3542092) among the references {{< cite "aops-discussion" >}}, since comparing approaches is a valuable part of studying an olympiad problem.
 
 ## 1. Choosing coordinates
 
@@ -105,7 +105,7 @@ The determinant records orientation and the oriented area of the parallelogram s
 $$
 \frac{X\cdot Y}{[X,Y]}
 $$
-is the cotangent of that angle. The fact that $H$ lies strictly inside $SCT$ guarantees the signs needed in the ratios below.
+is the cotangent of that angle. The fact that $H$ lies strictly inside $SCT$ guarantees the signs needed in the ratios below. We will use this notation in the proof of the {{< mathref id="relacoes-uv" >}}.
 
 Set
 $$
@@ -175,7 +175,7 @@ which is (2).
 
 ## 3. The identity connecting the parameters
 
-The equations (1) and (2) look almost symmetric. The key step is to combine them so that the terms involving $L$ disappear.
+The equations in the {{< mathref id="relacoes-uv" >}} look almost symmetric. The key step is to combine them so that the terms involving $L$ disappear.
 
 Multiplying (1) by $v$ and (2) by $u$, then subtracting, we obtain
 $$
@@ -206,7 +206,7 @@ This is the step that makes the coordinate choice genuinely useful. So far, the 
 
 ## 4. Finding the circle
 
-Let us calculate the squared distances from $S$ and $T$ to the origin. By the identity above,
+The {{< mathref id="identidade-chave" >}} lets us calculate the squared distances from $S$ and $T$ to the origin directly. Let us calculate the squared distances from $S$ and $T$ to the origin. By the identity above,
 $$
 \begin{aligned}
 HS^2
@@ -250,6 +250,8 @@ Since $uv<1$, the radius is positive. Thus this equation represents a nondegener
 
 ## 5. The tangency
 
+The equation obtained in the {{< mathref id="equacao-circunferencia" >}} already determines the position of the center. We can now conclude:
+
 {{< corollary id="tangencia-bd" title="The line BD is tangent at H" >}}
 The line $BD$ is tangent to the circumcircle of triangle $TSH$ at $H$.
 {{< /corollary >}}
@@ -272,8 +274,8 @@ The delicate part is not the algebraic expansion, but the choice of parameters a
 
 It is also worth noticing the role of the hypothesis $H\in\operatorname{int}(SCT)$. It is not decorative: it guarantees that $H$ lies between $B$ and $D$, prevents $S,H,T$ from being collinear, and fixes the signs of the determinants used in the proof.
 
-To compare this approach with others, see the AoPS discussion [2] and the coordinate solution on EulerSolve [3]. The latter notes that its solution was checked against the official shortlist solutions. The official IMO page provides the problems and files from the 2014 edition [1].
+To compare this approach with others, see the AoPS discussion {{< cite "aops-discussion" >}} and the coordinate solution on EulerSolve {{< cite "eulersolve" >}}. The latter notes that its solution was checked against the official shortlist solutions. The official IMO page provides the problems and files from the 2014 edition {{< cite "imo-2014" >}}.
 
-Finally, a note on exposition: Evan Chen's *The OTIS Excerpts* devotes its first chapter to observations about proofs and mathematical style. It is not a geometry reference—the book itself makes clear that geometry is outside its scope—but it is a useful reference for thinking about how much detail a solution should include [4]. In this article, I have tried to make explicit the points where the geometric hypotheses enter the calculations, rather than hiding everything behind the phrase “after simplification”.
+Finally, a note on exposition: Evan Chen's *The OTIS Excerpts* devotes its first chapter to observations about proofs and mathematical style. It is not a geometry reference—the book itself makes clear that geometry is outside its scope—but it is a useful reference for thinking about how much detail a solution should include {{< cite "otis-excerpts" >}}. In this article, I have tried to make explicit the points where the geometric hypotheses enter the calculations, rather than hiding everything behind the phrase “after simplification”.
 
 {{< bibliography >}}
