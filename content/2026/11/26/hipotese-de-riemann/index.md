@@ -29,10 +29,13 @@ Na teoria dos números, o objeto de mais estudo são os números primos. Um núm
 
 Quantos primos existem até *x*? Essa pergunta define a função $\pi(x)$, ela define uma linha reta no plano cartesiano e sobe um degrau toda vez que encontra com um **primo**. A falta de um padrão dessa função é o que faz os matemáticos não conseguirem entender esses números. Ao longo dos anos, os matemáticos tentaram encontrar uma curva simples que pudesse corresponder a essa função.
 
-Em meados de 1972, Gaus, quando ainda adolescente, definiu que a chance de um números **t** ser primo é de $\frac{1}{log t}$. Somando então as contribueções desde o primeiro primo 2 até x, temos 
+Em meados de 1972, Gaus, quando ainda adolescente, definiu que a chance de um números **t** ser primo é de $\frac{1}{\log t}$. Somando então as contribueções desde o primeiro primo 2 até x, temos 
 $$
-\int_{2}^{x} \frac{dt}{log t}
+Li(x) = \int_{2}^{x} \frac{dt}{\log t}
 $$
+
+Para Gauss $Li(x) \approx \pi(x)$, ou seja $\frac{\pi(x)}{Li(x)}\to 1$. Porém, nem mesmo o grande gênio do Gauss conseguiu provar isso que ficou conhecido como **O Teorema dos Números Primos** que só foi provado cerca de 100 anos após a conjectura do Gauss adolescente. A prova de 1896 foi obtida de forma independente por **Hadamard** e **La Vallée Poussin**; saber que a razão entre duas funções tende a 1 não significa que elas estão se tornando iguais
+
 
 
 
