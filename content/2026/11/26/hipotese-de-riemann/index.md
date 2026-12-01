@@ -51,7 +51,7 @@ Cerca de um século antes de Riemann, Euler estudava a função Zeta. Essa funç
 {{< definition id="função-zeta" title="Função Zeta de Riemann" >}}
 $$
 \zeta(s) = \sum_{n=1}^{\infty} \frac{1}{n^s} \\
-&=1 + \frac{1}{2^s} + \frac{1}{3^s} + \frac{1}{4^s} + \cdots
+=1 + \frac{1}{2^s} + \frac{1}{3^s} + \frac{1}{4^s} + \cdots
 $$
 {{< /definition >}}
 
