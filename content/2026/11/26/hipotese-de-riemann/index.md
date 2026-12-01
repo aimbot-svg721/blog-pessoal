@@ -134,10 +134,20 @@ $$
 \end{aligned}
 $$
 
+## Duas provas no mesmo dia?
+
+**Alessandro Masullo**, pós-doutorando da **Universidade Stanford**, publicou uma prova independente e totalmente humana da Hipótese Generalizada de Riemann. Segundo o autor, ele colocou a sua prova de **940** páginas, que são muitas mas, muito menos que **250 mil**, no Claude e, em cerca de **8 horas** depois o **Alpöge** publicou a sua prova.
+
+O presidente da Sociedade Americana de Matemática, **Ravi Vakil**, anunciou o manuscrito de 940 páginas do **Alessandro Masullo** como *"The Music of the Primes"*, caracterizando-o como **"todo humano, sem IA"**.
+
+Essa prova foi algo que ficou sendo programada pelos últimos 12 anos. Já foi encontrado erros lógicos na sua prova, porém, erros que provavelmente não são completamente fatais contra a prova por completa.
 
 
+## Caminhos que a Pesquisa Matemática pode seguir.
 
+Eu não sei...
 
+Tenho medo do futuro da matemática pura e aplicada.
 
 
 
