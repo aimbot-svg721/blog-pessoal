@@ -128,10 +128,11 @@ E nessa expansão, foi visto que, diferentemente do que acontecia na região ini
 
 E essa, é a **Hipótese de Riemann**. Uma conjectura em relação a localização dos zeros não triviais da função **Zeta**.
 
+$$
 \begin{aligned}
 \zeta(x) = 0, 0<Re(s)<1 \implies Re(s) = \frac{1}{2}
 \end{aligned}
-
+$$
 
 
 
