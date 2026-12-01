@@ -31,7 +31,7 @@ Quantos primos existem até *x*? Essa pergunta define a função $\pi(x)$, ela d
 
 Em meados de 1972, Gaus, quando ainda adolescente, definiu que a chance de um números **t** ser primo é de $\frac{1}{\log t}$. Somando então as contribueções desde o primeiro primo 2 até x, temos 
 
-{{< definition id="função-Li" title="Função *Li* de Gauss" >}}
+{{< definition id="função-Li" title="Função Li de Gauss" >}}
 $$
 Li(x) = \int_{2}^{x} \frac{dt}{\log t}
 $$
@@ -83,22 +83,22 @@ Com isso, a função Zeta consegue codificar informações sobre os números pri
 $$
 \begin{aligned}
 \log \zeta(s)
-&=\log \prod_{p} \frac{1}{1-p^{-s}} \\
-&=-\sum_{p}\log(1-p^{-s}).
+=\log \prod_{p} \frac{1}{1-p^{-s}} \\
+=-\sum_{p}\log(1-p^{-s}).
 \end{aligned}
 $$
 
 Extraindo a derivada dessa expressão, temos 
 $$
 \frac{d}{ds}\log\zeta(s) \\
-&=\frac{\zeta'(s)}{\zeta(s)}.
+=\frac{\zeta'(s)}{\zeta(s)}.
 $$
 
 Essa derivada é chamada de **Derivada Logarítmica da função Zeta** que dá pra gente uma soma de logaritmos de primos divididas por potências desses primos elevadas a *s*.
 
 $$
 -\frac{\zeta'(s)}{\zeta(s)} = \sum_{p}\sum_{k=1}^{\infty}\frac{\log p}{p^{ks}} \\
-&=\frac{\log 2}{2^s-1} + \frac{\log 3}{3^s-1} + \frac{\log 5}{5^s-1} + \cdots
+=\frac{\log 2}{2^s-1} + \frac{\log 3}{3^s-1} + \frac{\log 5}{5^s-1} + \cdots
 $$
 
 
