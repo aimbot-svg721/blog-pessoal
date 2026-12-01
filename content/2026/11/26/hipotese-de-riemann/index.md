@@ -105,7 +105,7 @@ $$
 Essa derivada é chamada de **Derivada Logarítmica da função Zeta** que dá pra gente uma soma de logaritmos de primos divididas por potências desses primos elevadas a *s*.
 
 $$
--\frac{\zeta'(s)}{\zeta(s)} = \sum_{p}\sum_{k=1}^{\infty}\frac{\log p}{(p^k)^s}} \\
+-\frac{\zeta'(s)}{\zeta(s)} = \sum_{p}\sum_{k=1}^{\infty}\frac{\log p}{(p^{ks}} \\
 =\frac{\log 2}{2^s-1} + \frac{\log 3}{3^s-1} + \frac{\log 5}{5^s-1} + \cdots
 $$
 
