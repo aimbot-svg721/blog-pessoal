@@ -31,7 +31,7 @@ Quantos primos existem até *x*? Essa pergunta define a função $\pi(x)$, ela d
 
 Em meados de 1972, Gaus, quando ainda adolescente, definiu que a chance de um números **t** ser primo é de $\frac{1}{\log t}$. Somando então as contribueções desde o primeiro primo 2 até x, temos 
 
-{{< definition id="função-Li">}}
+{{< definition id="função-Li" title="Função *Li* de Gauss" >}}
 $$
 Li(x) = \int_{2}^{x} \frac{dt}{\log t}
 $$
@@ -48,7 +48,7 @@ Quando Riemann publicou o seu famoso paper de 1859, ele estava numa época onde 
 
 Cerca de um século antes de Riemann, Euler estudava a função Zeta. Essa função definida por: 
 
-{{< definition id="função-zeta">}}
+{{< definition id="função-zeta" title="Função Zeta de Riemann" >}}
 $$
 \zeta(s) = \sum_{n=1}^{\infty} \frac{1}{n^s}\\
 &= 1 + \frac{1}{2^s} + \frac{1}{3^s} + \frac{1}{4^s} + \cdots
@@ -64,7 +64,7 @@ $$
 
 O **Euler** encontrou uma decomposição da função Zeta como um produto infinito
 
-{{< definition id="função-zeta-primos">}}
+{{< definition id="função-zeta-primos" title="Função Zeta como produto" >}}
 $$
 \zeta(s) = \prod_{p primo} \frac{1}{1 - p^{-s}\\
 &= \frac{1}{1 - 2^{-s}} + \frac{1}{1 - 3^{-s}} + \frac{1}{1 - 5^{-s}} + \cdots
