@@ -37,7 +37,15 @@ Li(x) = \int_{2}^{x} \frac{dt}{\log t}
 $$
 {{< /definition >}}
 
-Para Gauss $Li(x) \approx \pi(x)$, ou seja $\frac{\pi(x)}{Li(x)}\to 1$. Porém, nem mesmo o grande gênio do Gauss conseguiu provar isso que ficou conhecido como **O Teorema dos Números Primos** que só foi provado cerca de 100 anos após a conjectura do Gauss adolescente. A prova de 1896 foi obtida de forma independente por **Hadamard** e **La Vallée Poussin**; saber que a razão entre duas funções tende a 1 não significa que elas estão se tornando iguais. O que eles fizeram foi ao invés de olhar pro erro relativo da razão, eles olharam pro erro absoluto
+Para Gauss $Li(x) \approx \pi(x)$, ou seja $\frac{\pi(x)}{Li(x)}\to 1$. Porém, nem mesmo o grande gênio do Gauss conseguiu provar isso que ficou conhecido como **O Teorema dos Números Primos** que só foi provado cerca de 100 anos após a conjectura do Gauss adolescente.
+
+{{< definition id="teorema-numeros-primos" title="O Teorema dos Números Primos" >}}
+$$
+\lim_{x\to\infty} \frac{\pi(x)}{Li(x)} = 1
+$$
+{{< /definition >}}
+
+A prova de 1896 foi obtida de forma independente por **Hadamard** e **La Vallée Poussin**; saber que a razão entre duas funções tende a 1 não significa que elas estão se tornando iguais. O que eles fizeram foi ao invés de olhar pro erro relativo da razão, eles olharam pro erro absoluto
 $\pi(x) - Li(x)$. Aí nós estamos se aproximando da Hipótese de Riemann propriamente dita.
 
 Um fato curioso é que toda tabela calculada até agora $\pi(x)$ é sempre menor que $Li(x)$. Então podemos imaginar que $\pi(x) - Li(x) < 0$, correto? *Errado!*
@@ -64,7 +72,7 @@ $$
 
 O **Euler** encontrou uma decomposição da função Zeta como um produto infinito
 
-{{< definition id="função-zeta-primos" title="Função Zeta como produto" >}}
+{{< definition id="função-zeta-primos" title="Função Zeta de Riemann como produto" >}}
 $$
 \zeta(s) = \prod_{p\text{ primo}} \frac{1}{1-p^{-s}}, \qquad \Re(s)>1.
 $$
@@ -97,9 +105,37 @@ $$
 Essa derivada é chamada de **Derivada Logarítmica da função Zeta** que dá pra gente uma soma de logaritmos de primos divididas por potências desses primos elevadas a *s*.
 
 $$
--\frac{\zeta'(s)}{\zeta(s)} = \sum_{p}\sum_{k=1}^{\infty}\frac{\log p}{p^{ks}} \\
+-\frac{\zeta'(s)}{\zeta(s)} = \sum_{p}\sum_{k=1}^{\infty}\frac{\log p}{(p^k)^s}} \\
 =\frac{\log 2}{2^s-1} + \frac{\log 3}{3^s-1} + \frac{\log 5}{5^s-1} + \cdots
 $$
+
+Essa soma está associada a uma função escada $\psi(x) = \sum_{p^k\le x} \log p$ que de alguma forma, conta potências de primos, a **função psi de Pafnuty Chebyshev** de 1852, 7 anos antes do paper de Riemann. 
+Em poucas palavras, a cada vez que passa por uma potência de *p*, a psi acrescenta um degrau de tamanho $\log p$.
+Então, se a maior potência de um certo primo *p* menor do que *x* for $p^k$, vão aparecer *K* vezes na contagem. 
+
+Não podemos esquecer que queremos saber determinar a distribuição dos primos, determinada por $\pi(x)$, que é levemente diferente da função $\psi(x)$. A função $\pi(x)$ conta os primos e sobe um degrau de tamanho 1 quando encontra com algum número do tipo. A função $\psi(x)$ sobe degraus de tamanho $\log p$ e conta, além dos primos, potências de primos, o que faz das duas levemente diferentes.
+
+Essas analogias podem parecer complicadoras de primeiro momento, porém, lá na frente, com ferramentas mais poderosas e de peso, pode acabar sendo muito útil. Inclusive, explorar essa psi parece ter sido a principal estratégia da prova do Alpöge mais Claude. Um detalhe importante é que explorar essa relação não foi uma ideia deles, quem teve essa ideia foi **von Mangoldt** de 1895, tendo sido de grande ajuda para a prova do **Teorema dos Números Primos** um ano depois.
+
+### Caminhos seguidos por Riemann.
+
+O Riemann estendeu a função Zeta para o números complexos com o que ainda não provado **Teorema dos Números Primos**. O Riemann estava olhando para o erro $\pi(x) - Li(x)$, fazendo isso explorando a função **Zeta**.
+
+Pela definição da função $\zeta(s) = \sum_{n=1}^{\infty} \frac{1}{n^s}$, para $s\in\mathbb{R}$ a expressão só faz sentido quando $s>1$. Com $s\in\mathbb{C}$ ela faz sentido em todo semiplano complexo com $Re(s)>1$.Emitir valores complexos na função **Zeta** foi uma das ideia inovadores do Riemann. Porém, um resultado realmente impactante do Riemann foi, usando uma técnica chamada **continuação analítica**, mostrar que dava pra encontrar um expansão **meromorfa** da função **Zeta** para todo o plano complexo, exceto no ponto $s=1$ (polo simples).
+Isso não significa que a expressão algébrica da função é a mesma em todo plano complexo.
+
+E nessa expansão, foi visto que, diferentemente do que acontecia na região inicial, onde $\zeta(x) \neq 0$, a função se anula nos inteiros pares negativos (os zeros triviais). Por consequência, todos os outros zeros deveriam estar na **faixa crítica**, Riemann conjecturou que eles deveriam ter parte real igual a um meio, $Re(s)=\frac{1}{2}$.
+
+E essa, é a **Hipótese de Riemann**. Uma conjectura em relação a localização dos zeros não triviais da função **Zeta**.
+
+\begin{aligned}
+\zeta(x) = 0, 0<Re(s)<1 \implies Re(s) = \frac{1}{2}
+\end{aligned}
+
+
+
+
+
 
 
 
