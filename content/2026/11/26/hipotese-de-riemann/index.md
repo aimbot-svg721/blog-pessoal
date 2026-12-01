@@ -30,16 +30,68 @@ Na teoria dos números, o objeto de mais estudo são os números primos. Um núm
 Quantos primos existem até *x*? Essa pergunta define a função $\pi(x)$, ela define uma linha reta no plano cartesiano e sobe um degrau toda vez que encontra com um **primo**. A falta de um padrão dessa função é o que faz os matemáticos não conseguirem entender esses números. Ao longo dos anos, os matemáticos tentaram encontrar uma curva simples que pudesse corresponder a essa função.
 
 Em meados de 1972, Gaus, quando ainda adolescente, definiu que a chance de um números **t** ser primo é de $\frac{1}{\log t}$. Somando então as contribueções desde o primeiro primo 2 até x, temos 
+
+{{< definition id="função-Li">}}
 $$
 Li(x) = \int_{2}^{x} \frac{dt}{\log t}
 $$
+{{< definition >}}
 
-Para Gauss $Li(x) \approx \pi(x)$, ou seja $\frac{\pi(x)}{Li(x)}\to 1$. Porém, nem mesmo o grande gênio do Gauss conseguiu provar isso que ficou conhecido como **O Teorema dos Números Primos** que só foi provado cerca de 100 anos após a conjectura do Gauss adolescente. A prova de 1896 foi obtida de forma independente por **Hadamard** e **La Vallée Poussin**; saber que a razão entre duas funções tende a 1 não significa que elas estão se tornando iguais
+Para Gauss $Li(x) \approx \pi(x)$, ou seja $\frac{\pi(x)}{Li(x)}\to 1$. Porém, nem mesmo o grande gênio do Gauss conseguiu provar isso que ficou conhecido como **O Teorema dos Números Primos** que só foi provado cerca de 100 anos após a conjectura do Gauss adolescente. A prova de 1896 foi obtida de forma independente por **Hadamard** e **La Vallée Poussin**; saber que a razão entre duas funções tende a 1 não significa que elas estão se tornando iguais. O que eles fizeram foi ao invés de olhar pro erro relativo da razão, eles olharam pro erro absoluto
+$\pi(x) - Li(x)$. Aí nós estamos se aproximando da Hipótese de Riemann propriamente dita.
 
+Um fato curioso é que toda tabela calculada até agora $\pi(x)$ é sempre menor que $Li(x)$. Então podemos imaginar que $\pi(x) - Li(x) < 0$, correto? *Errado!*
 
+Em 1914, John E. Littlewood provou que a desigualdade se inverte infinitas vezes. O mais incrível é que, mesmo hoje, não conseguimos achar a primeira vez em que essa desigualdade se inverte. As suspeitas é que está por volta $10^{316}$. 
 
+Quando Riemann publicou o seu famoso paper de 1859, ele estava numa época onde o **Teorema dos Números Primos** ainda não havia sido provado. Portanto, um dos objetivos do Riemann era conseguir avançar no entendimento da distribuição dos primos. Ele chegou em uma expressão explícita para essa diferença, mas que dependia dos zeros da função **Zeta** de Riemann.
 
+Cerca de um século antes de Riemann, Euler estudava a função Zeta. Essa função definida por: 
 
+{{< definition id="função-zeta">}}
+$$
+\zeta(s) = \sum_{n=1}^{\infty} \frac{1}{n^s}\\
+&= 1 + \frac{1}{2^s} + \frac{1}{3^s} + \frac{1}{4^s} + \cdots
+$$
+{{< definition >}}
+
+> **Casos mais Simples.**
+
+* $n=1$ é a série harmônica $$\zeta(1) = 1 + \frac{1}{2} + \frac{1}{3} + \frac{1}{4} + \cdots $$ que sabemos que diverge.
+* $n=2$ é a soma dos inversos dos quadrados dos naturais $$\zeta(2) = 1 + \frac{1}{4} + \frac{1}{9} + \frac{1}{16} + \cdots = \frac{\pi^2}{6}$$ Onde esse foi um resultado apresentado pelo **Euler**, o que seria o começo da sua carreira e fama.
+
+### O que a função $\zeta(s)$ tem a ver com os números primos?
+
+O **Euler** encontrou uma decomposição da função Zeta como um produto infinito
+
+{{< definition id="função-zeta-primos">}}
+$$
+\zeta(s) = \prod_{p primo} \frac{1}{1 - p^{-s}\\
+&= \frac{1}{1 - 2^{-s}} + \frac{1}{1 - 3^{-s}} + \frac{1}{1 - 5^{-s}} + \cdots
+$$
+{{< definition >}}
+
+Não é muito difícil de ver que $\frac{1}{1 - p^{-s} = 1 + p^{-s} + p^{-2s} + p^{-3s} + \cdots$ é a soma de uma **progressão geométrica** de razão $p^{-s}$. Quando multiplicamos as expressões de *p* variando pra todos os primos, então, pelo **Teorema Fundamental da Aritmética**, todos os primos irão magicamente aparecer.
+
+$$
+= 1 + 2^{-s) + 3^{-s} + 4^{-s} + 5^{-s} + 6^{-s} + \dots = \zeta(s)
+$$
+
+Com isso, a função Zeta consegue codificar informações sobre os números primos. Pela ligeira dificuldade de trabalhar com produtos e ligeira facilidade de trabalhar com somas, o uso do logaritmo acaba vindo de maneira natural para conseguirmos tratar melhor com a função.
+
+$$
+\log \zeta(s) = \log \prod_{p} \frac{1}{1 - p^{-s} = -\sum_{p} \log (1 - p^{-s})\\
+& \frac{d}{ds} \log \zeta(s) = \frac{\zeta^{'}(x)}{\zeta(s)
+$$
+
+Essa derivada é chamada de **Derivada Logarítmica da função Zeta** que dá pra gente uma soma de logaritmos de primos divididas por potências desses primos elevadas a *s*.
+
+$$
+\begin{aligned}
+-\frac{\zeta^{'}(x)}{\zeta(s) = \sum_{p} \sum_{k=1}^{\infty} \frac{\log p}{(p^k)^s}\\
+&= \frac{\log 2}{2^s} + \frac{\log 3}{3^s} + \frac{\log 2}{4^s} + \frac{\log 5}{5^s} + \frac{\log 7}{7^s} + \cdots
+\end{aligned}
+$$
 
 
 
