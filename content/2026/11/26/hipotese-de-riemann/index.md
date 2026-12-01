@@ -49,10 +49,12 @@ Quando Riemann publicou o seu famoso paper de 1859, ele estava numa época onde 
 Cerca de um século antes de Riemann, Euler estudava a função Zeta. Essa função definida por: 
 
 {{< definition id="função-zeta" title="Função Zeta de Riemann" >}}
-$$
-\zeta(s) = \sum_{n=1}^{\infty} \frac{1}{n^s}\\
+$
+\begin{aligned}
+\zeta(s) &= \sum_{n=1}^{\infty} \frac{1}{n^s} \\
 &= 1 + \frac{1}{2^s} + \frac{1}{3^s} + \frac{1}{4^s} + \cdots
-$$
+\end{aligned}
+$
 {{< /definition >}}
 
 > **Casos mais Simples.**
@@ -65,33 +67,43 @@ $$
 O **Euler** encontrou uma decomposição da função Zeta como um produto infinito
 
 {{< definition id="função-zeta-primos" title="Função Zeta como produto" >}}
-$$
-\zeta(s) = \prod_{p primo} \frac{1}{1 - p^{-s}\\
-&= \frac{1}{1 - 2^{-s}} + \frac{1}{1 - 3^{-s}} + \frac{1}{1 - 5^{-s}} + \cdots
-$$
+$
+\zeta(s) = \prod_{p\text{ primo}} \frac{1}{1-p^{-s}}, \qquad \Re(s)>1.
+$
 {{< /definition >}}
 
-Não é muito difícil de ver que $\frac{1}{1 - p^{-s} = 1 + p^{-s} + p^{-2s} + p^{-3s} + \cdots$ é a soma de uma **progressão geométrica** de razão $p^{-s}$. Quando multiplicamos as expressões de *p* variando pra todos os primos, então, pelo **Teorema Fundamental da Aritmética**, todos os primos irão magicamente aparecer.
+Não é muito difícil de ver que $\frac{1}{1-p^{-s}} = 1+p^{-s}+p^{-2s}+p^{-3s}+\cdots$ é a soma de uma **progressão geométrica** de razão $p^{-s}$. Quando multiplicamos as expressões de *p* variando pra todos os primos, então, pelo **Teorema Fundamental da Aritmética**, todos os primos irão magicamente aparecer.
 
-$$
-= 1 + 2^{-s) + 3^{-s} + 4^{-s} + 5^{-s} + 6^{-s} + \dots = \zeta(s)
-$$
+$
+\prod_{p\text{ primo}}\left(1+p^{-s}+p^{-2s}+\cdots\right)
+= \sum_{n=1}^{\infty}\frac{1}{n^s}
+= \zeta(s).
+$
 
 Com isso, a função Zeta consegue codificar informações sobre os números primos. Pela ligeira dificuldade de trabalhar com produtos e ligeira facilidade de trabalhar com somas, o uso do logaritmo acaba vindo de maneira natural para conseguirmos tratar melhor com a função.
 
-$$
-\log \zeta(s) = \log \prod_{p} \frac{1}{1 - p^{-s} = -\sum_{p} \log (1 - p^{-s})\\
-& \frac{d}{ds} \log \zeta(s) = \frac{\zeta^{'}(x)}{\zeta(s)
-$$
+$
+\begin{aligned}
+\log \zeta(s)
+&= \log \prod_{p} \frac{1}{1-p^{-s}} \\
+&= -\sum_{p}\log(1-p^{-s}), \\
+\frac{d}{ds}\log\zeta(s)
+&= \frac{\zeta'(s)}{\zeta(s)}.
+\end{aligned}
+$
 
 Essa derivada é chamada de **Derivada Logarítmica da função Zeta** que dá pra gente uma soma de logaritmos de primos divididas por potências desses primos elevadas a *s*.
 
-$$
+$
 \begin{aligned}
--\frac{\zeta^{'}(x)}{\zeta(s) = \sum_{p} \sum_{k=1}^{\infty} \frac{\log p}{(p^k)^s}\\
-&= \frac{\log 2}{2^s} + \frac{\log 3}{3^s} + \frac{\log 2}{4^s} + \frac{\log 5}{5^s} + \frac{\log 7}{7^s} + \cdots
+-\frac{\zeta'(s)}{\zeta(s)}
+&= \sum_{p}\sum_{k=1}^{\infty}\frac{\log p}{p^{ks}} \\
+&= \frac{\log 2}{2^s-1}
+ + \frac{\log 3}{3^s-1}
+ + \frac{\log 5}{5^s-1}
+ + \cdots,
 \end{aligned}
-$$
+$
 
 
 
