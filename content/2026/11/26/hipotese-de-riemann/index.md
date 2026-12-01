@@ -35,7 +35,7 @@ Em meados de 1972, Gaus, quando ainda adolescente, definiu que a chance de um n�
 $$
 Li(x) = \int_{2}^{x} \frac{dt}{\log t}
 $$
-{{< definition >}}
+{{< /definition >}}
 
 Para Gauss $Li(x) \approx \pi(x)$, ou seja $\frac{\pi(x)}{Li(x)}\to 1$. Porém, nem mesmo o grande gênio do Gauss conseguiu provar isso que ficou conhecido como **O Teorema dos Números Primos** que só foi provado cerca de 100 anos após a conjectura do Gauss adolescente. A prova de 1896 foi obtida de forma independente por **Hadamard** e **La Vallée Poussin**; saber que a razão entre duas funções tende a 1 não significa que elas estão se tornando iguais. O que eles fizeram foi ao invés de olhar pro erro relativo da razão, eles olharam pro erro absoluto
 $\pi(x) - Li(x)$. Aí nós estamos se aproximando da Hipótese de Riemann propriamente dita.
@@ -53,7 +53,7 @@ $$
 \zeta(s) = \sum_{n=1}^{\infty} \frac{1}{n^s}\\
 &= 1 + \frac{1}{2^s} + \frac{1}{3^s} + \frac{1}{4^s} + \cdots
 $$
-{{< definition >}}
+{{< /definition >}}
 
 > **Casos mais Simples.**
 
@@ -69,7 +69,7 @@ $$
 \zeta(s) = \prod_{p primo} \frac{1}{1 - p^{-s}\\
 &= \frac{1}{1 - 2^{-s}} + \frac{1}{1 - 3^{-s}} + \frac{1}{1 - 5^{-s}} + \cdots
 $$
-{{< definition >}}
+{{< /definition >}}
 
 Não é muito difícil de ver que $\frac{1}{1 - p^{-s} = 1 + p^{-s} + p^{-2s} + p^{-3s} + \cdots$ é a soma de uma **progressão geométrica** de razão $p^{-s}$. Quando multiplicamos as expressões de *p* variando pra todos os primos, então, pelo **Teorema Fundamental da Aritmética**, todos os primos irão magicamente aparecer.
 
