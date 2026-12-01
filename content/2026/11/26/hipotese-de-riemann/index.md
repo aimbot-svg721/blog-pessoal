@@ -50,10 +50,8 @@ Cerca de um século antes de Riemann, Euler estudava a função Zeta. Essa funç
 
 {{< definition id="função-zeta" title="Função Zeta de Riemann" >}}
 $$
-\begin{aligned}
-\zeta(s) &= \sum_{n=1}^{\infty} \frac{1}{n^s} \\
-&= 1 + \frac{1}{2^s} + \frac{1}{3^s} + \frac{1}{4^s} + \cdots
-\end{aligned}
+\zeta(s) = \sum_{n=1}^{\infty} \frac{1}{n^s} \\
+& = 1 + \frac{1}{2^s} + \frac{1}{3^s} + \frac{1}{4^s} + \cdots
 $$
 {{< /definition >}}
 
@@ -86,23 +84,21 @@ $$
 \begin{aligned}
 \log \zeta(s)
 &= \log \prod_{p} \frac{1}{1-p^{-s}} \\
-&= -\sum_{p}\log(1-p^{-s}), \\
-\frac{d}{ds}\log\zeta(s)
-&= \frac{\zeta'(s)}{\zeta(s)}.
+&= -\sum_{p}\log(1-p^{-s}).
 \end{aligned}
+$$
+
+Extraindo a derivada dessa expressão, temos 
+$$
+\frac{d}{ds}\log\zeta(s) \\
+&= \frac{\zeta'(s)}{\zeta(s)}.
 $$
 
 Essa derivada é chamada de **Derivada Logarítmica da função Zeta** que dá pra gente uma soma de logaritmos de primos divididas por potências desses primos elevadas a *s*.
 
 $$
-\begin{aligned}
--\frac{\zeta'(s)}{\zeta(s)}
-&= \sum_{p}\sum_{k=1}^{\infty}\frac{\log p}{p^{ks}} \\
-&= \frac{\log 2}{2^s-1}
- + \frac{\log 3}{3^s-1}
- + \frac{\log 5}{5^s-1}
- + \cdots,
-\end{aligned}
+-\frac{\zeta'(s)}{\zeta(s)} = \sum_{p}\sum_{k=1}^{\infty}\frac{\log p}{p^{ks}} \\
+&= \frac{\log 2}{2^s-1} + \frac{\log 3}{3^s-1} + \frac{\log 5}{5^s-1} + \cdots
 $$
 
 
