@@ -41,8 +41,8 @@ jobs:
           from pathlib import Path
 
           articles = [
-              Path("public/pt/o-numero-que-passou-em-cem-testes/index.html"),
-              Path("public/en/the-number-that-passed-a-hundred-tests/index.html"),
+              Path("public/pt/meu-primeiro-artigo/index.html"),
+              Path("public/en/my-first-article/index.html"),
               Path("public/pt/entendendo-a-suposta-prova-da-hipotese-de-riemann/index.html"),
           ]
           for path in articles:
@@ -71,9 +71,9 @@ jobs:
           test -f public/en/search/index.html
           test -f public/pt/meu-primeiro-artigo/index.html
           test -f public/en/my-first-article/index.html
-          test -f public/pt/o-numero-que-passou-em-cem-testes/index.html
-          test -f public/en/the-number-that-passed-a-hundred-tests/index.html
           test -f public/pt/entendendo-a-suposta-prova-da-hipotese-de-riemann/index.html
+          test ! -e public/pt/o-numero-que-passou-em-cem-testes/index.html
+          test ! -e public/en/the-number-that-passed-a-hundred-tests/index.html
           test -f public/pt/tags/imo/index.html
           test -f public/pt/tags/cone-sul/index.html
           test -f public/en/tags/imo/index.html
@@ -86,12 +86,10 @@ jobs:
           expected_urls = {
               "public/pt/busca/index.html": (
                   "/pt/meu-primeiro-artigo/",
-                  "/pt/o-numero-que-passou-em-cem-testes/",
                   "/pt/entendendo-a-suposta-prova-da-hipotese-de-riemann/",
               ),
               "public/en/search/index.html": (
                   "/en/my-first-article/",
-                  "/en/the-number-that-passed-a-hundred-tests/",
               ),
           }
 
@@ -134,12 +132,10 @@ jobs:
           expected = {
               "pt": [
                   "O início do meu blog",
-                  "O número que passou em cem testes",
                   "Entendendo a suposta prova da hipótese de Riemann",
               ],
               "en": [
-                  "Begin of the my Blog",
-                  "The number that passed a hundred tests",
+                  "The beginning of my blog",
               ],
           }
 
@@ -156,8 +152,6 @@ jobs:
           article_paths = [
               Path("public/pt/meu-primeiro-artigo/index.html"),
               Path("public/en/my-first-article/index.html"),
-              Path("public/pt/o-numero-que-passou-em-cem-testes/index.html"),
-              Path("public/en/the-number-that-passed-a-hundred-tests/index.html"),
               Path("public/pt/entendendo-a-suposta-prova-da-hipotese-de-riemann/index.html"),
           ]
           for path in article_paths:
