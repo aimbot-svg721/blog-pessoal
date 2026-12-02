@@ -39,6 +39,16 @@ jobs:
         run: |
           python - <<'PY'
           from pathlib import Path
+          import xml.etree.ElementTree as ET
+
+          light_figure = ET.parse("static/images/cono-sur-1.svg").getroot()
+          dark_figure = ET.parse("static/images/cono-sur-1-dark.svg").getroot()
+          svg_ns = "{http://www.w3.org/2000/svg}"
+          paper = light_figure.find(f"{svg_ns}rect")
+          assert paper is not None and paper.get("fill") == "#fcfcfa", "Light geometry figure must match the blog background"
+          assert light_figure.find(f"{svg_ns}image").get("filter") == "url(#remove-white-background)", "Light figure must use the transparent-white filter"
+          assert dark_figure.find(f"{svg_ns}image").get("filter") == "url(#remove-white-background)", "Dark figure must retain the transparent-white filter"
+          print("Validated light and dark geometry SVGs.")
 
           articles = [
               Path("public/pt/meu-primeiro-artigo/index.html"),
