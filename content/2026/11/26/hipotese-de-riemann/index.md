@@ -197,4 +197,9 @@ Eu não sei...
 
 Tenho medo do futuro da matemática pura e aplicada.
 
+
+
+
+ 
+
 {{< bibliography >}}
