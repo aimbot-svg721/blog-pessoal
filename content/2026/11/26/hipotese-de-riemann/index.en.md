@@ -122,14 +122,14 @@ $$
 
 {{< definition id="função-zeta-primos" title="Riemann Zeta Function as a product" >}}
 $$
-\zeta(s) = \prod_{p\text{ primo}} \frac{1}{1-p^{-s}}, \qquad \Re(s)>1.
+\zeta(s) = \prod_{p\text{ prime}} \frac{1}{1-p^{-s}}, \qquad \Re(s)>1.
 $$
 {{< /definition >}}
 
 It is not very difficult to see that $\frac{1}{1-p^{-s}} = 1+p^{-s}+p^{-2s}+p^{-3s}+\cdots$ is the sum of a **geometric progression** with ratio $p^{-s}$. When we multiply the expressions as *p* varies over all primes, then, by the **Fundamental Theorem of Arithmetic**, all primes will magically appear.
 
 $$
-\prod_{p\text{ primo}}\left(1+p^{-s}+p^{-2s}+\cdots\right)
+\prod_{p\text{ prime}}\left(1+p^{-s}+p^{-2s}+\cdots\right)
 = \sum_{n=1}^{\infty}\frac{1}{n^s}
 = \zeta(s).
 $$
