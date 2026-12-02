@@ -8,6 +8,54 @@ description: "Levent Alpöge (Anthropic) anunciou uma prova da Hipótese de Riem
 categories: ["off-topic"]
 tags: ["Hipótese de Riemann"]
 draft: false
+references:
+  - key: "alpoge-note"
+    author: "Levent Alpöge"
+    title: "Remark: announcement of a proof of the Riemann Hypothesis"
+    year: "2026"
+    publisher: "Personal website"
+    url: "https://alpo.ge/remark.pdf"
+  - key: "rubinstein-guide"
+    author: "Michael O. Rubinstein"
+    title: "Alpöge/Claude proof of the Generalized Riemann Hypothesis"
+    year: "2026"
+    publisher: "University of Waterloo"
+    url: "https://math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/"
+  - key: "lean-check"
+    author: "Michael O. Rubinstein"
+    title: "Lean verification of the Alpöge proof"
+    year: "2026"
+    publisher: "University of Waterloo"
+    url: "https://mrubinst.github.io/grh-lean-verification/"
+  - key: "masullo-manuscript"
+    author: "Alessandro Maria Masullo"
+    title: "The Music of the Primes"
+    year: "2026"
+    publisher: "Manuscript"
+    url: "https://math216.wordpress.com/wp-content/uploads/2026/11/the-music-of-the-primes.pdf"
+  - key: "vakil-announcement"
+    author: "Ravi Vakil"
+    title: "Hurried announcement: Alessandro Masullo GRH"
+    year: "2026"
+    publisher: "Math 216 blog"
+    url: "https://math216.wordpress.com/2026/11/20/hurried-announcement-alessandro-masullo-grh/"
+  - key: "nature-report"
+    author: "Davide Castelvecchi"
+    title: "Mathematicians astounded by AI and human-written proofs of iconic Riemann hypothesis"
+    year: "2026"
+    publisher: "Nature"
+    url: "https://www.nature.com/articles/d41586-026-03812-7"
+  - key: "nist-dlmf"
+    author: "National Institute of Standards and Technology"
+    title: "Digital Library of Mathematical Functions, Chapter 25: Zeta and Related Functions"
+    year: "2026"
+    publisher: "NIST"
+    url: "https://dlmf.nist.gov/25"
+  - key: "edwards"
+    author: "Harold M. Edwards"
+    title: "Riemann's Zeta Function"
+    year: "1974"
+    publisher: "Academic Press"
 ---
 
 Nessa última sexta-feira, dia 20 de novembro, o matemático **Levent Alpöge** (pesquisador da equipe técnica da Anthropic) publicou no seu [blog](https://alpo.ge/remark.pdf) uma suposta prova da **Hipótese de Riemann** com ajuda do **Claude**.
@@ -149,7 +197,4 @@ Eu não sei...
 
 Tenho medo do futuro da matemática pura e aplicada.
 
-
-
-
- 
+{{< bibliography >}}
