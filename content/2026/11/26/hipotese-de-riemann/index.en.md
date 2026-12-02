@@ -1,7 +1,7 @@
 ---
 title: "Understanding the Alleged Proof of the Riemann Hypothesis"
 date: '2026-11-26'
-slug: entendendo-a-suposta-prova-da-hipotese-de-riemann
+slug: understanding-the-alleged-proof-of-the-riemann-hypothesis
 type: posts
 translationKey: entendendo-a-suposta-prova-da-hipotese-de-riemann
 description: "Levent Alpöge (Anthropic) announced a proof of the Riemann Hypothesis in 17 million lines of Lean written with Claude, joked about 250,000 pages, and sparked accusations of fraud because another solution appeared hours later."
