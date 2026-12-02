@@ -5,7 +5,10 @@
 {{- $link := .Get "link" | default "" -}}
 <figure class="article-figure">
   {{- if $link }}
-    <a href="{{ $link | safeURL }}">
+    {{- $parsedURL := urls.Parse $link -}}
+    {{- $siteURL := urls.Parse site.BaseURL -}}
+    {{- $external := and $parsedURL.Host (ne (lower $parsedURL.Host) (lower $siteURL.Host)) -}}
+    <a href="{{ $link | safeURL }}"{{ if $external }} target="_blank" rel="noopener noreferrer"{{ end }}>
       <img src="{{ $src | relURL }}" alt="{{ $alt }}" loading="lazy" decoding="async">
     </a>
   {{- else }}

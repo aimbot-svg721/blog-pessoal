@@ -1,0 +1,5 @@
+{{- $destination := .Destination -}}
+{{- $parsedURL := urls.Parse $destination -}}
+{{- $siteURL := urls.Parse site.BaseURL -}}
+{{- $external := and $parsedURL.Host (ne (lower $parsedURL.Host) (lower $siteURL.Host)) -}}
+<a href="{{ $destination | safeURL }}"{{ with .Title }} title="{{ . }}"{{ end }}{{ if $external }} target="_blank" rel="noopener noreferrer"{{ end }}>{{ .Text | safeHTML }}</a>
