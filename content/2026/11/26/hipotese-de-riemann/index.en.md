@@ -106,7 +106,7 @@ About a century before Riemann, Euler was studying the Zeta function. This funct
 
 {{< definition id="função-zeta" title="Riemann Zeta Function" >}}
 $$
-\zeta(s) = \sum_{n=1}^{\infty} \frac{1}{n^s} \\\\
+\zeta(s) = \sum_{n=1}^{\infty} \frac{1}{n^s} \\
 =1 + \frac{1}{2^s} + \frac{1}{3^s} + \frac{1}{4^s} + \cdots
 $$
 {{< /definition >}}
@@ -139,21 +139,21 @@ With this, the Zeta function can encode information about prime numbers. Since w
 $$
 \begin{aligned}
 \log \zeta(s)
-=\log \prod_{p} \frac{1}{1-p^{-s}} \\\\
+=\log \prod_{p} \frac{1}{1-p^{-s}} \\
 =-\sum_{p}\log(1-p^{-s}).
 \end{aligned}
 $$
 
 Taking the derivative of this expression, we get
 $$
-\frac{d}{ds}\log\zeta(s) \\\\
+\frac{d}{ds}\log\zeta(s) \\
 =\frac{\zeta'(s)}{\zeta(s)}.
 $$
 
 This derivative is called the **Logarithmic Derivative of the Zeta function**; it gives us a sum of logarithms of primes divided by powers of those primes raised to *s*.
 
 $$
--\frac{\zeta'(s)}{\zeta(s)} = \sum_{p}\sum_{k=1}^{\infty}\frac{\log p}{(p^{ks}} \\\\
+-\frac{\zeta'(s)}{\zeta(s)} = \sum_{p}\sum_{k=1}^{\infty}\frac{\log p}{(p^{ks}} \\
 =\frac{\log 2}{2^s-1} + \frac{\log 3}{3^s-1} + \frac{\log 5}{5^s-1} + \cdots
 $$
 
