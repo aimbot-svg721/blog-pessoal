@@ -41,6 +41,10 @@ rssLimit = 20
     block  = [['\[', '\]'], ['$$', '$$']]
     inline = [['\(', '\)'], ['$', '$']]
 
+[markup.goldmark.renderer]
+  # Keep raw HTML disabled in Markdown content; this is a security boundary.
+  unsafe = false
+
 [markup.tableOfContents]
   startLevel = 2
   endLevel = 3
