@@ -36,8 +36,13 @@ jobs:
       - name: Verify mathematical and editorial media assets
         run: |
           python - <<'PY'
+          from html.parser import HTMLParser
           from pathlib import Path
+          import tomllib
           import xml.etree.ElementTree as ET
+
+          config = tomllib.loads(Path("hugo.toml").read_text(encoding="utf-8"))
+          assert config["markup"]["goldmark"]["renderer"]["unsafe"] is False, "Raw HTML must remain disabled in Markdown"
 
           light_figure = ET.parse("static/images/cono-sur-1.svg").getroot()
           dark_figure = ET.parse("static/images/cono-sur-1-dark.svg").getroot()
@@ -50,6 +55,26 @@ jobs:
           assert dark_image.get("filter") == "url(#remove-white-background)", "Dark figure must retain the transparent-white filter"
           print("Validated light and dark geometry SVGs.")
 
+          class AssetIntegrityParser(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.assets = {}
+
+              def handle_starttag(self, tag, attrs):
+                  attributes = dict(attrs)
+                  url = attributes.get("href") if tag == "link" else attributes.get("src") if tag == "script" else None
+                  if url and "katex@0.16.21" in url:
+                      self.assets[url.rsplit("/", 1)[-1]] = (
+                          attributes.get("integrity"),
+                          attributes.get("crossorigin"),
+                      )
+
+          expected_integrity = {
+              "katex.min.css": ("sha384-zh0CIslj+VczCZtlzBcjt5ppRcsAmDnRem7ESsYwWwg3m/OaJ2l4x7YBZl9Kxxib", "anonymous"),
+              "katex.min.js": ("sha384-Rma6DA2IPUwhNxmrB/7S3Tno0YY7sFu9WSYMCuulLhIqYSGZ2gKCJWIqhBWqMQfh", "anonymous"),
+              "auto-render.min.js": ("sha384-hCXGrW6PitJEwbkoStFjeJxv+fSOOQKOPbJxSfM6G5sWZjAyWhXiTIIAmQqnlLlh", "anonymous"),
+          }
+
           articles = [
               Path("public/pt/meu-primeiro-artigo/index.html"),
               Path("public/en/my-first-article/index.html"),
@@ -57,8 +82,10 @@ jobs:
           ]
           for path in articles:
               html = path.read_text(encoding="utf-8")
-              assert "katex.min.css" in html, f"KaTeX stylesheet missing from {path}"
-              assert "katex.min.js" in html, f"KaTeX runtime missing from {path}"
+              parser = AssetIntegrityParser()
+              parser.feed(html)
+              for asset, expected in expected_integrity.items():
+                  assert parser.assets.get(asset) == expected, f"KaTeX SRI/crossorigin mismatch for {asset} in {path}"
               assert "code-copy" in html, f"Code-copy script missing from {path}"
               assert "min de leitura" not in html.lower(), f"Reading-time label remains in {path}"
               assert "min read" not in html.lower(), f"Reading-time label remains in {path}"
