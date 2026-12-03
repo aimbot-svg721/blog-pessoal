@@ -37,7 +37,11 @@ jobs:
         run: |
           python - <<'PY'
           from pathlib import Path
+          import tomllib
           import xml.etree.ElementTree as ET
+
+          config = tomllib.loads(Path("hugo.toml").read_text(encoding="utf-8"))
+          assert config["markup"]["goldmark"]["renderer"]["unsafe"] is False, "Raw HTML must remain disabled in Markdown"
 
           light_figure = ET.parse("static/images/cono-sur-1.svg").getroot()
           dark_figure = ET.parse("static/images/cono-sur-1-dark.svg").getroot()
@@ -57,8 +61,9 @@ jobs:
           ]
           for path in articles:
               html = path.read_text(encoding="utf-8")
-              assert "katex.min.css" in html, f"KaTeX stylesheet missing from {path}"
-              assert "katex.min.js" in html, f"KaTeX runtime missing from {path}"
+              assert 'katex.min.css" integrity="sha384-zh0CIslj+VczCZtlzBcjt5ppRcsAmDnRem7ESsYwWwg3m/OaJ2l4x7YBZl9Kxxib" crossorigin="anonymous"' in html, f"KaTeX stylesheet integrity missing from {path}"
+              assert 'katex.min.js" integrity="sha384-Rma6DA2IPUwhNxmrB/7S3Tno0YY7sFu9WSYMCuulLhIqYSGZ2gKCJWIqhBWqMQfh" crossorigin="anonymous"' in html, f"KaTeX runtime integrity missing from {path}"
+              assert 'auto-render.min.js" integrity="sha384-hCXGrW6PitJEwbkoStFjeJxv+fSOOQKOPbJxSfM6G5sWZjAyWhXiTIIAmQqnlLlh" crossorigin="anonymous"' in html, f"KaTeX auto-render integrity missing from {path}"
               assert "code-copy" in html, f"Code-copy script missing from {path}"
               assert "min de leitura" not in html.lower(), f"Reading-time label remains in {path}"
               assert "min read" not in html.lower(), f"Reading-time label remains in {path}"
