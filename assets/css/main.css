@@ -45,6 +45,10 @@ body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--
 }
 a { color: inherit; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* Text selection — matching AkitaOnRails accent softness in both themes. */
+::selection { background: rgba(166, 58, 30, 0.13); }
+:root[data-theme="dark"] ::selection { background: rgba(226, 160, 90, 0.16); }
 .shell { width: min(100% - 2.5rem, var(--shell)); margin-inline: auto; }
 .col { max-width: var(--measure); }
 .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
