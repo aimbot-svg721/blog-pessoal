@@ -312,9 +312,9 @@ a { color: inherit; }
   flex: 0 0 auto;
   color: var(--accent);
   font-family: var(--font-serif);
-  font-size: 1.18rem;
-  font-weight: 700;
-  letter-spacing: -.035em;
+  font-size: 1.35rem;
+  font-weight: 600;
+  line-height: 1;
 }
 .site-title:hover { color: var(--text); }
 .nav-inner { justify-content: flex-start; gap: .9rem; }
@@ -557,7 +557,7 @@ a { color: inherit; }
 }
 .cards .card-title {
   margin: 0;
-  font: 600 clamp(1.08rem, 1.35vw, 1.22rem)/1.2 var(--font-serif);
+  font: 600 1.3rem/1.2 var(--font-serif);
   text-wrap: balance;
 }
 .cards .card-title a {
@@ -1075,7 +1075,7 @@ a { text-decoration-skip-ink: auto; }
   border-color: transparent;
   background: transparent;
   font-family: var(--font-mono);
-  font-size: .68rem;
+  font-size: .72rem;
   font-weight: 500;
 }
 .primary-nav a:hover,
@@ -1411,3 +1411,7 @@ a { text-decoration-skip-ink: auto; }
 .reference-year, .reference-publisher { color: var(--text-2); }
 .citation { text-decoration: none !important; vertical-align: baseline; }
 .citation:hover { text-decoration: underline !important; }
+
+@media (max-width: 48rem) {
+  .site-title { font-size: 1.15rem; }
+}
