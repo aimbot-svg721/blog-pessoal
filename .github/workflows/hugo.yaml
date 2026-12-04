@@ -11,7 +11,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: pages
+  group: pages-${{ github.ref }}
   cancel-in-progress: false
 
 defaults:
@@ -23,222 +23,42 @@ jobs:
     runs-on: ubuntu-latest
     env:
       HUGO_VERSION: 0.164.0
+      # SHA-256 of the linux-amd64 Extended archive from the official release.
+      HUGO_SHA256: fea17b8c076f950bb2e9f9486667bdaa29422883888d509d63931c73e8a9b3a4
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
       - name: Install Hugo Extended
         run: |
-          curl -sfL -o /tmp/hugo.tar.gz "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_extended_${HUGO_VERSION}_linux-amd64.tar.gz"
-          tar -xf /tmp/hugo.tar.gz -C /usr/local/bin
+          archive="$RUNNER_TEMP/hugo.tar.gz"
+          curl --fail --silent --show-error --location --output "$archive" "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_extended_${HUGO_VERSION}_linux-amd64.tar.gz"
+          printf '%s  %s\n' "$HUGO_SHA256" "$archive" | sha256sum --check
+          tar -xzf "$archive" -C /usr/local/bin hugo
           hugo version
       - name: Build
         run: hugo --gc --minify
-      - name: Verify mathematical and editorial media assets
-        run: |
-          python - <<'PY'
-          from html.parser import HTMLParser
-          from pathlib import Path
-          import tomllib
-          import xml.etree.ElementTree as ET
-
-          config = tomllib.loads(Path("hugo.toml").read_text(encoding="utf-8"))
-          assert config["markup"]["goldmark"]["renderer"]["unsafe"] is False, "Raw HTML must remain disabled in Markdown"
-
-          light_figure = ET.parse("static/images/cono-sur-1.svg").getroot()
-          dark_figure = ET.parse("static/images/cono-sur-1-dark.svg").getroot()
-          svg_ns = "{http://www.w3.org/2000/svg}"
-          paper = light_figure.find(f"{svg_ns}rect")
-          light_image = next(light_figure.iter(f"{svg_ns}image"))
-          dark_image = next(dark_figure.iter(f"{svg_ns}image"))
-          assert paper is not None and paper.get("fill") == "#fcfcfa", "Light geometry figure must match the blog background"
-          assert light_image.get("filter") == "url(#remove-white-background)", "Light figure must use the transparent-white filter"
-          assert dark_image.get("filter") == "url(#remove-white-background)", "Dark figure must retain the transparent-white filter"
-          print("Validated light and dark geometry SVGs.")
-
-          class AssetIntegrityParser(HTMLParser):
-              def __init__(self):
-                  super().__init__()
-                  self.assets = {}
-
-              def handle_starttag(self, tag, attrs):
-                  attributes = dict(attrs)
-                  url = attributes.get("href") if tag == "link" else attributes.get("src") if tag == "script" else None
-                  if url and "katex@0.16.21" in url:
-                      self.assets[url.rsplit("/", 1)[-1]] = (
-                          attributes.get("integrity"),
-                          attributes.get("crossorigin"),
-                      )
-
-          expected_integrity = {
-              "katex.min.css": ("sha384-zh0CIslj+VczCZtlzBcjt5ppRcsAmDnRem7ESsYwWwg3m/OaJ2l4x7YBZl9Kxxib", "anonymous"),
-              "katex.min.js": ("sha384-Rma6DA2IPUwhNxmrB/7S3Tno0YY7sFu9WSYMCuulLhIqYSGZ2gKCJWIqhBWqMQfh", "anonymous"),
-              "auto-render.min.js": ("sha384-hCXGrW6PitJEwbkoStFjeJxv+fSOOQKOPbJxSfM6G5sWZjAyWhXiTIIAmQqnlLlh", "anonymous"),
-          }
-
-          articles = [
-              Path("public/pt/meu-primeiro-artigo/index.html"),
-              Path("public/en/my-first-article/index.html"),
-              Path("public/pt/entendendo-a-suposta-prova-da-hipotese-de-riemann/index.html"),
-          ]
-          for path in articles:
-              html = path.read_text(encoding="utf-8")
-              parser = AssetIntegrityParser()
-              parser.feed(html)
-              for asset, expected in expected_integrity.items():
-                  assert parser.assets.get(asset) == expected, f"KaTeX SRI/crossorigin mismatch for {asset} in {path}"
-              assert "code-copy" in html, f"Code-copy script missing from {path}"
-              assert "min de leitura" not in html.lower(), f"Reading-time label remains in {path}"
-              assert "min read" not in html.lower(), f"Reading-time label remains in {path}"
-              print(f"Validated mathematical and editorial assets: {path}")
-          PY
       - name: Validate editorial taxonomy and post tools
         run: |
           ruby --version
           ruby scripts/tag_catalog.rb --check
           ruby tests/tag_catalog.test.rb
           ruby tests/new_post.test.rb
-      - name: Verify generated pages
-        run: |
-          echo "Generated search and tag pages:"
-          find public -type f | sort | grep -E '(busca|search|tags|imo)' || true
-          for path in public/pt/busca/index.html public/en/search/index.html public/pt/tags/imo/index.html; do
-            if [ -f "$path" ]; then echo "FOUND $path"; else echo "MISSING $path"; fi
-          done
-          test -f public/pt/busca/index.html
-          test -f public/en/search/index.html
-          test -f public/pt/meu-primeiro-artigo/index.html
-          test -f public/en/my-first-article/index.html
-          test -f public/pt/entendendo-a-suposta-prova-da-hipotese-de-riemann/index.html
-          test ! -e public/pt/o-numero-que-passou-em-cem-testes/index.html
-          test ! -e public/en/the-number-that-passed-a-hundred-tests/index.html
-          test -f public/pt/tags/imo/index.html
-          test -f public/pt/tags/cone-sul/index.html
-          test -f public/en/tags/imo/index.html
-          test -f public/en/tags/cone-sul/index.html
-          python - <<'PY'
-          import json
-          import re
-          from pathlib import Path
-
-          expected_urls = {
-              "public/pt/busca/index.html": (
-                  "/pt/meu-primeiro-artigo/",
-                  "/pt/entendendo-a-suposta-prova-da-hipotese-de-riemann/",
-              ),
-              "public/en/search/index.html": (
-                  "/en/my-first-article/",
-              ),
-          }
-
-          for path in ("public/pt/busca/index.html", "public/en/search/index.html"):
-              html = Path(path).read_text(encoding="utf-8")
-              match = re.search(
-                  r'<script[^>]*id=search-index[^>]*>(.*?)</script>',
-                  html,
-                  re.DOTALL,
-              )
-              assert match, f"Search index missing from {path}"
-              entries = json.loads(match.group(1))
-              assert entries, f"Search index is empty in {path}"
-              for suffix in expected_urls[path]:
-                  assert any(entry.get("url", "").endswith(suffix) for entry in entries), f"Missing article URL {suffix} in {path}"
-              assert all(entry.get("title") and entry.get("url") for entry in entries), f"Untitled or unlinked entry in {path}"
-              assert all(isinstance(entry.get("topics"), list) for entry in entries), f"Topic links missing in {path}"
-              assert any(any(topic["label"] == "IMO" for topic in entry["topics"]) for entry in entries), f"IMO tag missing in {path}"
-              assert any(any(topic["label"] == "Cone-Sul" for topic in entry["topics"]) for entry in entries), f"Cone-Sul tag missing in {path}"
-              print(f"Validated {path}: {len(entries)} indexed articles")
-
-          portuguese = json.loads(
-              re.search(
-                  r'<script[^>]*id=search-index[^>]*>(.*?)</script>',
-                  Path("public/pt/busca/index.html").read_text(encoding="utf-8"),
-                  re.DOTALL,
-              ).group(1)
-          )
-          assert any(any(topic["label"] == "IMO" for topic in entry["topics"]) for entry in portuguese), "IMO tag missing from Portuguese search index"
-          assert any(any(topic["label"] == "Cone-Sul" for topic in entry["topics"]) for entry in portuguese), "Cone-Sul tag missing from Portuguese search index"
-          PY
-      - name: Verify RSS and structured metadata
-        run: |
-          python - <<'PY'
-          import json
-          import re
-          import xml.etree.ElementTree as ET
-          from pathlib import Path
-
-          expected = {
-              "pt": [
-                  "O início do meu blog",
-                  "Entendendo a suposta prova da hipótese de Riemann",
-              ],
-              "en": [
-                  "The beginning of my blog",
-              ],
-          }
-
-          for language, titles in expected.items():
-              feed_path = Path(f"public/{language}/index.xml")
-              assert feed_path.is_file(), f"Missing {language} RSS feed"
-              feed_text = feed_path.read_text(encoding="utf-8")
-              root = ET.fromstring(feed_text)
-              feed_titles = [item.findtext("title") for item in root.findall("./channel/item")]
-              for title in titles:
-                  assert title in feed_titles, f"Missing {title!r} from {language} RSS feed"
-              print(f"Validated {language} RSS feed: {len(feed_titles)} items")
-
-          article_paths = [
-              Path("public/pt/meu-primeiro-artigo/index.html"),
-              Path("public/en/my-first-article/index.html"),
-              Path("public/pt/entendendo-a-suposta-prova-da-hipotese-de-riemann/index.html"),
-          ]
-          for path in article_paths:
-              html = path.read_text(encoding="utf-8")
-              assert 'application/ld+json' in html, f"Missing JSON-LD on {path}"
-              assert re.search(r'<meta[^>]+name=[\"\']?description', html), f"Missing meta description on {path}"
-              payload = html.split('application/ld+json', 1)[1].split('>', 1)[1].split('</script>', 1)[0]
-              data = json.loads(payload)
-              assert data.get("@type") == "BlogPosting", f"Wrong JSON-LD type on {path}"
-              assert data.get("headline") and data.get("datePublished"), f"Incomplete article metadata on {path}"
-              print(f"Validated structured article metadata: {path}")
-          PY
       - name: Verify editorial content integrity
         run: python scripts/content_integrity.py
-      - name: Verify mathematical references and rendering
+      - name: Verify mathematical references
         run: |
           python scripts/math_content_integrity.py
           python scripts/math_content_integrity.py tests/fixtures/math-content
-          hugo --contentDir tests/fixtures/math-content --destination /tmp/gui-math-fixture --buildDrafts --cleanDestinationDir
-          python - <<'PY'
-          from pathlib import Path
-
-          common_fragments = (
-              'class="math-env math-env--definition"',
-              'class="math-env math-env--theorem"',
-              'class="math-env math-env--lemma"',
-              'class="math-env math-env--proposition"',
-              'class="math-env math-env--corollary"',
-              'class="math-env math-env--proof"',
-              'id="simple-theorem"',
-              'href="#simple-theorem"',
-              'href="#ref-euclid"',
-              'id="ref-euclid"',
-          )
-          for language, labels in (
-              ("pt", ("Teorema 1", "Referências")),
-              ("en", ("Theorem 1", "References")),
-          ):
-              path = Path(f"/tmp/gui-math-fixture/{language}/math-demo/index.html")
-              assert path.is_file(), f"Mathematical fixture page missing: {path}"
-              html = path.read_text(encoding="utf-8")
-              for fragment in common_fragments + labels:
-                  assert fragment in html, f"Mathematical rendering fragment missing from {language}: {fragment}"
-              print(f"Validated mathematical environments, cross-references, and bibliography ({language}).")
-          PY
+      - name: Verify generated site and mathematical rendering
+        run: python scripts/verify_site.py
       - name: Test search logic
         run: |
           node --check assets/js/search.js
           node --test tests/search.test.js
       - name: Upload artifact
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5
         with:
           path: ./public

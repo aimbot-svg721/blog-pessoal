@@ -7,11 +7,8 @@
       <li id="ref-{{ $reference.key }}">
         {{- with $reference.author }}<span class="reference-author">{{ . }}</span>{{ end -}}
         {{- with $reference.year }} <span class="reference-year">({{ . }})</span>.{{ end -}}
-        {{- if $reference.url }}
-          {{- $parsedURL := urls.Parse $reference.url -}}
-          {{- $siteURL := urls.Parse site.BaseURL -}}
-          {{- $external := and $parsedURL.Host (ne (lower $parsedURL.Host) (lower $siteURL.Host)) -}}
-          <a href="{{ $reference.url | safeURL }}"{{ if $external }} target="_blank" rel="noopener noreferrer"{{ end }}>{{ $reference.title }}</a>
+        {{- with partial "content-link.html" ($reference.url | default "") -}}
+          <a href="{{ .href }}"{{ if .external }} target="_blank" rel="noopener noreferrer"{{ end }}>{{ $reference.title }}</a>
         {{- else }}
           <span class="reference-title">{{ $reference.title }}</span>
         {{- end -}}

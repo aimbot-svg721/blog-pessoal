@@ -16,6 +16,11 @@ year = "c. 300 BCE"
 publisher = "Classical reference"
 url = "https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0086"
 
+[[references]]
+key = "blocked"
+title = "Unlinked source"
+url = "data:text/plain,example"
+
 +++
 
 {{< definition id="natural-numbers" title="A basic object"  >}}
@@ -45,3 +50,8 @@ Write the even integers as $2a$ and $2b$. Their sum is $2(a+b)$.
 The statement above is {{< mathref id="simple-theorem" label="the theorem" >}}, and the basic object is {{< mathref id="natural-numbers" label="the definition" >}}. A source is cited here {{< cite "euclid" >}}.
 
 {{< bibliography >}}
+
+[Internal link](#simple-theorem), [external link](https://example.org/),
+[email](mailto:contact@example.org), [blocked link](data:text/plain,example).
+
+{{< figure src="images/cono-sur-1.svg" alt="Unlinked figure" link="https://%invalid.example/" >}}
