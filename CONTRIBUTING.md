@@ -38,11 +38,19 @@ A taxonomia PT/EN fica em `data/tag_taxonomy.yml`; `TAGGING.md` é o catálogo l
 
 ## Testes locais
 
+Na raiz do projeto, use a mesma versão do Hugo Extended configurada no workflow, Ruby, Python 3.11 ou superior e Node.js.
+
 ```bash
 ruby scripts/tag_catalog.rb --check
 ruby tests/tag_catalog.test.rb
 ruby tests/new_post.test.rb
 hugo --gc --minify
+python3 scripts/content_integrity.py
+python3 scripts/math_content_integrity.py
+python3 scripts/math_content_integrity.py tests/fixtures/math-content
+python3 scripts/verify_site.py
+node --check assets/js/search.js
+node --test tests/search.test.js
 ```
 
 ## Figuras, código e demonstrações

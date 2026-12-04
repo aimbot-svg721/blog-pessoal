@@ -1,0 +1,17 @@
+{{- /* Validate the destination before marking it safe for href. */ -}}
+{{- $href := strings.TrimSpace . -}}
+{{- $link := dict -}}
+{{- if and $href (not (findRE `[\\\x00-\x1f\x7f]` $href)) -}}
+  {{- with try (urls.Parse $href) -}}
+    {{- with .Value -}}
+      {{- $scheme := lower .Scheme -}}
+      {{- $siteURL := urls.Parse site.BaseURL -}}
+      {{- $needsHost := or (in (slice "http" "https") $scheme) (hasPrefix $href "//") -}}
+      {{- if and (in (slice "" "http" "https" "mailto" "tel") $scheme) (or (not $needsHost) .Host) -}}
+        {{- $external := and .Host (ne (lower .Host) (lower $siteURL.Host)) -}}
+        {{- $link = dict "href" ($href | safeURL) "external" $external -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $link -}}
