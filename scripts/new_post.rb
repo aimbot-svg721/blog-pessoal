@@ -9,6 +9,7 @@ require 'time'
 options = { date: Date.today.iso8601, content_dir: File.expand_path('../content', __dir__) }
 OptionParser.new do |parser|
   parser.banner = 'Uso: ruby scripts/new_post.rb "Título em português" [opções]'
+  parser.on('--pdf FILE', 'Anexa um PDF ao artigo') { |v| options[:pdf] = v }
   parser.on('--date DATE', 'Data YYYY-MM-DD (padrão: hoje)') { |v| options[:date] = v }
   parser.on('--slug SLUG', 'Slug em português') { |v| options[:slug] = v }
   parser.on('--english-title TITLE', 'Cria também index.en.md com este título') { |v| options[:english_title] = v }
@@ -28,7 +29,15 @@ abort('Slug inválido.') unless slug.match?(/\A[a-z0-9]+(?:-[a-z0-9]+)*\z/)
 key = slug
 directory = File.join(options[:content_dir], date.strftime('%Y/%m/%d'), slug)
 abort("O artigo já existe: #{directory}") if File.exist?(directory)
-FileUtils.mkdir_p(directory)
+if options[:pdf]
+  pdf = options[:pdf]
+  abort('Informe um PDF legível.') unless File.file?(pdf) && File.readable?(pdf) && File.binread(pdf, 5) == '%PDF-'
+end
+english_slug = options[:english_slug] || slugify.call(options[:english_title]) if options[:english_title]
+abort('Slug inglês inválido.') if english_slug && !english_slug.match?(/\A[a-z0-9]+(?:-[a-z0-9]+)*\z/)
+FileUtils.mkdir_p(File.dirname(directory))
+Dir.mkdir(directory)
+FileUtils.copy_file(pdf, File.join(directory, 'material.pdf')) if pdf
 
 front = lambda do |post_title, post_slug|
   <<~TOML
@@ -47,11 +56,9 @@ front = lambda do |post_title, post_slug|
     Escreva aqui o artigo.
   TOML
 end
-File.write(File.join(directory, 'index.md'), front.call(title, slug))
+File.write(File.join(directory, 'index.md'), front.call(title, slug) + (pdf ? "\n[Baixar material em PDF](material.pdf)\n" : ''))
 if options[:english_title]
-  english_slug = options[:english_slug] || slugify.call(options[:english_title])
-  abort('Slug inglês inválido.') unless english_slug.match?(/\A[a-z0-9]+(?:-[a-z0-9]+)*\z/)
-  File.write(File.join(directory, 'index.en.md'), front.call(options[:english_title], english_slug))
+  File.write(File.join(directory, 'index.en.md'), front.call(options[:english_title], english_slug) + (pdf ? "\n[Download the PDF](../../pt/#{slug}/material.pdf)\n" : ''))
 end
 puts "Artigo criado em #{directory}"
 puts 'Lembre-se de preencher description, categories e tags; mantenha draft = true até revisar.'

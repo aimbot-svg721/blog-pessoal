@@ -6,6 +6,14 @@
 ruby scripts/new_post.rb "Título em português"
 ```
 
+Para anexar uma lista ou solução já escrita em PDF, use o mesmo gerador na raiz do projeto. Ele cria a pasta por data, copia o arquivo e inclui o link no rascunho.
+
+```bash
+ruby scripts/new_post.rb "Lista de geometria" --pdf "/caminho/lista.pdf"
+```
+
+Preencha a descrição, a categoria e as tags no arquivo criado, substitua o texto de exemplo e marque `draft = false` quando quiser publicar. Ao integrar o artigo à branch `main`, o GitHub Pages atualiza o site.
+
 Para criar também o arquivo de tradução:
 
 ```bash
