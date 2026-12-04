@@ -1407,3 +1407,17 @@ a { text-decoration-skip-ink: auto; }
 .reference-year, .reference-publisher { color: var(--text-2); }
 .citation { text-decoration: none !important; vertical-align: baseline; }
 .citation:hover { text-decoration: underline !important; }
+
+/* Text selection colors inspired by AkitaOnRails.
+   Match the warm terracotta in light mode and amber in dark mode. */
+::selection {
+  background: rgba(166, 58, 30, 0.13);
+}
+:root[data-theme="dark"] ::selection {
+  background: rgba(226, 160, 90, 0.16);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) ::selection {
+    background: rgba(226, 160, 90, 0.16);
+  }
+}
