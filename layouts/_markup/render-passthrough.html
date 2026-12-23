@@ -1,4 +1,5 @@
-{{- $opts := dict "output" "htmlAndMathml" "displayMode" (eq .Type "block") }}
+{{- $macros := dict "\\CC" "\\mathbb{C}" "\\RR" "\\mathbb{R}" -}}
+{{- $opts := dict "macros" $macros "output" "htmlAndMathml" "displayMode" (eq .Type "block") }}
 {{- with try (transform.ToMath .Inner $opts) }}
   {{- with .Err }}
     {{- errorf "KaTeX error: %s (see %s)" . $.Position }}
