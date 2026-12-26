@@ -12,8 +12,8 @@ tags = ["OTIS"]
 
 Last Thursday, December 24, I finally sent in my OTIS application.
 I really enjoyed the whole process. I’m pretty happy with how I’m ending
-the year. I managed to solve problems that had seemed really hard
-to me. I put a lot of myself into thinking about them and wrestling with
+the year. I managed to solve problems that I thought were really cool.
+I put a lot of myself into thinking about them and wrestling with
 them. I put up a good fight.
 
 I started thinking about the problems around December 7. I think they

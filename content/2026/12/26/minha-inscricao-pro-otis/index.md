@@ -12,7 +12,7 @@ tags = ["OTIS"]
 
 Nessa última quinta-feira, dia 24 de dezembro, finalmente mandei minha inscrição
 pro OTIS. Foi uma jornada muito boa. Sinto que termino o ano bem satisfeito.
-Consegui resolver problemas que eu achava muito difíceis. Dei muito de mim
+Consegui resolver problemas que achei muito legais. Dei muito de mim
 pra pensar neles e lutar com eles. Fui bom de briga.
 
 Comecei a pensar nos problemas lá pelo dia 7 de dezembro. Acho que eles me
